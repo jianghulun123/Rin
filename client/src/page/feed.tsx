@@ -1,4 +1,4 @@
-import type { Feed, FeedTranslation } from "@rin/api";
+import type { Feed } from "@rin/api";
 import { Modal } from "@rin/ui";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet";
@@ -25,6 +25,7 @@ import {
   ARTICLE_TRANSLATION_LANGUAGE_LABELS,
   resolveArticleTranslationLanguage,
 } from "../utils/article-translation";
+import { useArticleTranslation } from "../hooks/useArticleTranslation";
 
 function extractFirstMarkdownImageUrl(content: string) {
   const match = /!\[.*?\]\((\S+?)(?:\s+"[^"]*")?\)/.exec(content);
@@ -50,20 +51,41 @@ export function FeedPage({ id, TOC, clean, refreshTOC }: { id: string, TOC: () =
   const config = useContext(ClientConfigContext);
   const counterEnabled = config.getBoolean('counter.enabled');
   const translationEnabled = config.getBoolean('translation.enabled');
+  const translationAuto = config.getBoolean('translation.auto_translate');
+  const translationBaseUrl = String(config.get('translation.model_base_url') ?? "");
   const translationLanguage = resolveArticleTranslationLanguage(i18n.language);
-  const [translation, setTranslation] = useState<FeedTranslation>();
+  const { state: translationState, retry: retryTranslation } = useArticleTranslation({
+    feed,
+    enabled: translationEnabled,
+    target: translationLanguage,
+    auto: translationAuto,
+    baseUrl: translationBaseUrl,
+  });
   const [showOriginal, setShowOriginal] = useState(false);
-  const translationReady = translation?.status === "completed" && Boolean(translation.content.trim());
-  const translationPending = translation?.status === "pending" || translation?.status === "processing";
+  const translationReady =
+    translationState.status === "completed" && Boolean(translationState.content.trim());
   const translationActive = translationReady && !showOriginal;
-  const displayTitle = translationActive && translation!.title.trim() ? translation!.title : feed?.title;
-  const displayContent = translationActive ? translation!.content : feed?.content ?? "";
+  const displayTitle =
+    translationActive && translationState.title.trim() ? translationState.title : feed?.title;
+  const displayContent = translationActive ? translationState.content : feed?.content ?? "";
   const translationNotice =
-    translation?.status === "failed"
+    translationState.status === "failed"
       ? t("article_translation.status.failed")
-      : translationPending
-        ? t(`article_translation.status.${translation!.status}`)
-        : null;
+      : translationState.status === "available"
+        ? t("article_translation.status.available")
+        : translationState.status === "loading"
+          ? t("article_translation.status.downloading", {
+              percent:
+                translationState.progress?.phase === "download" && translationState.progress.total > 0
+                  ? Math.round((translationState.progress.loaded / translationState.progress.total) * 100)
+                  : 0,
+            })
+          : translationState.status === "translating"
+            ? t("article_translation.status.translating", {
+                done: translationState.progress?.phase === "translate" ? translationState.progress.done : 0,
+                total: translationState.progress?.phase === "translate" ? translationState.progress.total : 0,
+              })
+            : null;
   const hasAISummary = Boolean(feed?.ai_summary?.trim());
   const showAISummaryState = feed?.ai_summary_status === "pending" || feed?.ai_summary_status === "processing" || feed?.ai_summary_status === "failed";
   const hashtags = Array.isArray(feed?.hashtags) ? feed.hashtags : [];
@@ -132,43 +154,12 @@ export function FeedPage({ id, TOC, clean, refreshTOC }: { id: string, TOC: () =
     ref.current = id;
   }, [id]);
   useEffect(() => {
-    if (!feed || !translationEnabled || !translationLanguage) {
-      return;
-    }
-
-    let cancelled = false;
-    let pollTimer: number | undefined;
-    let attempts = 0;
-
-    const load = async () => {
-      const { data } = await client.feed.translation(id, translationLanguage);
-      if (cancelled || !data || typeof data === "string") return;
-
-      setTranslation(data as FeedTranslation);
-
-      if (data.status === "pending" || data.status === "processing") {
-        attempts += 1;
-        if (attempts < 40) {
-          pollTimer = window.setTimeout(load, 3000);
-        }
-      }
-    };
-
-    load();
-
-    return () => {
-      cancelled = true;
-      if (pollTimer) window.clearTimeout(pollTimer);
-    };
-  }, [feed, id, translationEnabled, translationLanguage]);
-  useEffect(() => {
-    setTranslation(undefined);
     setShowOriginal(false);
   }, [id, translationLanguage]);
   useEffect(() => {
     if (!translationActive) return;
     refreshTOC();
-  }, [translationActive, translation?.content, refreshTOC]);
+  }, [translationActive, translationState.content, refreshTOC]);
   useEffect(() => {
     mermaid.initialize({
       startOnLoad: false,
@@ -322,18 +313,43 @@ export function FeedPage({ id, TOC, clean, refreshTOC }: { id: string, TOC: () =
                       </span>
                       {translationReady && (
                         <span className="text-xs text-sky-600/80 dark:text-sky-300/80">
-                          {ARTICLE_TRANSLATION_LANGUAGE_LABELS[translation!.language] ?? translation!.language}
+                          {ARTICLE_TRANSLATION_LANGUAGE_LABELS[translationLanguage ?? ""] ?? translationLanguage}
+                          {" · "}
+                          {t("article_translation.local_badge")}
                         </span>
                       )}
+                      {translationState.status === "failed" && translationState.error ? (
+                        <span className="text-xs text-rose-600/90 dark:text-rose-300/80 [overflow-wrap:anywhere]">
+                          {translationState.error}
+                        </span>
+                      ) : null}
                     </div>
-                    {translationReady && (
-                      <button
-                        onClick={() => setShowOriginal((current) => !current)}
-                        className="rounded-full px-3 py-1 text-xs font-medium text-sky-700 transition-colors hover:bg-sky-100 dark:text-sky-300 dark:hover:bg-sky-900/40"
-                      >
-                        {showOriginal ? t("article_translation.show_translation") : t("article_translation.show_original")}
-                      </button>
-                    )}
+                    <div className="flex items-center gap-1">
+                      {translationState.status === "available" && (
+                        <button
+                          onClick={retryTranslation}
+                          className="rounded-full px-3 py-1 text-xs font-medium text-sky-700 transition-colors hover:bg-sky-100 dark:text-sky-300 dark:hover:bg-sky-900/40"
+                        >
+                          {t("article_translation.translate")}
+                        </button>
+                      )}
+                      {translationState.status === "failed" && (
+                        <button
+                          onClick={retryTranslation}
+                          className="rounded-full px-3 py-1 text-xs font-medium text-sky-700 transition-colors hover:bg-sky-100 dark:text-sky-300 dark:hover:bg-sky-900/40"
+                        >
+                          {t("article_translation.retry")}
+                        </button>
+                      )}
+                      {translationReady && (
+                        <button
+                          onClick={() => setShowOriginal((current) => !current)}
+                          className="rounded-full px-3 py-1 text-xs font-medium text-sky-700 transition-colors hover:bg-sky-100 dark:text-sky-300 dark:hover:bg-sky-900/40"
+                        >
+                          {showOriginal ? t("article_translation.show_translation") : t("article_translation.show_original")}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
                 {(hasAISummary || showAISummaryState) && (

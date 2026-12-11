@@ -1,7 +1,23 @@
 import { getAIConfig } from "./db-config";
-import { stripReasoningTags } from "@rin/config";
 
-export { stripReasoningTags };
+/**
+ * Removes the reasoning blocks some chat models emit before their answer.
+ * Kept here because AI summaries are the last consumer since article
+ * translation moved to the in-browser Bergamot engine.
+ */
+export function stripReasoningTags(text: string): string {
+    if (!text) return "";
+
+    let out = text;
+    out = out.replace(/<think(?:\s[^>]*)?>[\s\S]*?<\/think\s*>/gi, "");
+    out = out.replace(/<think(?:\s[^>]*)?>[\s\S]*$/gi, "");
+    out = out.replace(/<thinking(?:\s[^>]*)?>[\s\S]*?<\/thinking\s*>/gi, "");
+    out = out.replace(/<thinking(?:\s[^>]*)?>[\s\S]*$/gi, "");
+    out = out.replace(/<reasoning(?:\s[^>]*)?>[\s\S]*?<\/reasoning\s*>/gi, "");
+    out = out.replace(/<reasoning(?:\s[^>]*)?>[\s\S]*$/gi, "");
+
+    return out.trim();
+}
 
 type ConfigReader = {
     get(key: string): Promise<unknown>;

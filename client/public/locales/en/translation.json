@@ -525,40 +525,49 @@
       "desc": "Upload the XML file exported from WordPress",
       "title": "Import from WordPress"
     },
-      "translation": {
-        "title": "Article Translation",
-        "enable": {
-          "title": "Enable article translation",
-          "desc": "Translate article content into the reader's language and show it automatically."
-        },
-        "provider": {
-          "title": "Provider",
-          "desc": "AI service used for translation."
-        },
-        "model": {
-          "title": "Translation model"
-        },
-        "api_key": {
-          "title": "API key",
-          "set": "Configured",
-          "placeholder_set": "Leave blank to keep the saved key"
-        },
-        "api_url": {
-          "title": "API URL"
-        },
-        "test": {
-          "title": "Test translation",
-          "desc": "Send a sample sentence to verify the endpoint, model and key.",
-          "button": "Test",
-          "language": "Target language",
-          "prompt": "Test sentence",
-          "prompt_placeholder": "Thanks for your hard work today!",
-          "success": "Translation succeeded",
-          "failed": "Translation failed",
-          "error": "Translation request error",
-          "http_error$status": "HTTP status: {{status}}"
-        }
+    "translation": {
+      "title": "Article translation",
+      "engine_badge": "Offline",
+      "enable": {
+        "title": "Enable article translation",
+        "desc": "Translate articles into the reader's language inside their browser."
+      },
+      "engine": {
+        "desc": "Runs Mozilla's Bergamot engine on the reader's device. Article text never leaves the browser; the first translation downloads a model, later visits work offline."
+      },
+      "model_source": {
+        "title": "Model source",
+        "desc": "Where Bergamot models are downloaded from. Defaults to npm packages on jsDelivr.",
+        "placeholder": "https://cdn.jsdelivr.net/npm/",
+        "hint": "Each language pair is about 50 MB and is cached in the browser. Point this at your own mirror if needed."
+      },
+      "auto": {
+        "title": "Translate automatically",
+        "desc": "Start translating when the article language differs from the reader's UI language."
+      },
+      "cache": {
+        "title": "Local model cache",
+        "desc": "Offline models stored in this browser.",
+        "size": "{{files}} files · {{size}}",
+        "unknown": "Measuring…",
+        "clear": "Clear cache",
+        "hint": "Clearing the cache makes the next translation download the models again."
+      },
+      "test": {
+        "title": "Test translation",
+        "desc": "Run a real Bergamot translation in the browser; the first run downloads models.",
+        "button": "Test",
+        "language": "Target language",
+        "prompt": "Sample text",
+        "prompt_placeholder": "Thank you for your hard work today!",
+        "preparing": "Preparing…",
+        "downloading": "Downloading {{pair}} model {{percent}}%",
+        "translating": "Translating {{done}}/{{total}}",
+        "success": "Translation succeeded",
+        "failed": "Translation failed",
+        "unsupported": "This language pair has no offline model"
       }
+    }
   },
   "sitename": "Site Name",
   "sort_order": "Sort Order",
@@ -792,15 +801,18 @@
   "sort_popular": "Popular",
   "total_tags": "Total {{count}} tags",
   "anonymous": "Anonymous",
-    "article_translation": {
-      "label": "Translated",
-      "show_original": "Show original",
-      "show_translation": "Show translation",
-      "status": {
-        "failed": "Translation failed",
-        "idle": "Not translated",
-        "pending": "Translation queued",
-        "processing": "Translating"
-      }
+  "article_translation": {
+    "label": "Translated",
+    "local_badge": "offline · on-device",
+    "show_original": "Show original",
+    "show_translation": "Show translation",
+    "translate": "Translate article",
+    "retry": "Retry",
+    "status": {
+      "available": "Offline translation available",
+      "downloading": "Downloading offline model {{percent}}%",
+      "translating": "Translating on device {{done}}/{{total}}",
+      "failed": "Translation failed"
     }
+  }
 }

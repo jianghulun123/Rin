@@ -3,6 +3,7 @@
 
 import { getAuthToken } from "../utils/auth";
 import { endpoint } from "../config";
+import { ensurePowToken, getPowToken } from "../pow/client";
 
 // Import shared types
 import type {
@@ -29,7 +30,6 @@ import type {
   ConfigType,
   ConfigResponse,
   AIConfig,
-  FeedTranslation,
   UploadResponse,
   AuthStatus,
   LoginRequest,
@@ -187,13 +187,32 @@ class HttpClient {
       headers["Content-Type"] = "application/json";
     }
 
-    try {
-      const response = await fetch(url, {
+    const powToken = getPowToken();
+    if (powToken) {
+      headers["X-Rin-Pow"] = powToken;
+    }
+
+    const payload = body instanceof FormData ? body : body ? JSON.stringify(body) : undefined;
+    const send = () =>
+      fetch(url, {
         method,
         headers,
-        body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
+        body: payload,
         credentials: "include",
       });
+
+    try {
+      let response = await send();
+
+      // The browser solves in the background; a miss (first write, expired
+      // pass) is answered with 428 and retried here without any user action.
+      if (response.status === 428) {
+        const freshToken = await ensurePowToken(true);
+        if (freshToken) {
+          headers["X-Rin-Pow"] = freshToken;
+          response = await send();
+        }
+      }
 
       // Handle 204 No Content
       if (response.status === 204) {
@@ -318,11 +337,6 @@ class FeedAPI {
   // GET /api/feed/adjacent/:id
   async adjacent(id: number | string): Promise<ApiResponse<AdjacentFeedResponse>> {
     return this.http.get<AdjacentFeedResponse>(`/api/feed/adjacent/${id}`);
-  }
-
-  // GET /api/feed/:id/translation/:language
-  async translation(id: number | string, language: string): Promise<ApiResponse<FeedTranslation>> {
-    return this.http.get<FeedTranslation>(`/api/feed/${id}/translation/${language}`);
   }
 
   // POST /api/feed/top/:id
@@ -532,17 +546,6 @@ class ConfigAPI {
     return this.http.post<any>("/api/config/test-ai", body);
   }
 
-  // POST /api/config/test-translation - Test translation API configuration
-  async testTranslation(body: {
-    provider?: string;
-    model?: string;
-    api_url?: string;
-    api_key?: string;
-    language?: string;
-    testPrompt?: string;
-  }): Promise<ApiResponse<{ success: boolean; response?: string; error?: string; details?: string }>> {
-    return this.http.post<any>("/api/config/test-translation", body);
-  }
 
   async testWebhook(body: {
     webhook_url?: string;

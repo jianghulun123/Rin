@@ -4,7 +4,6 @@ import type { AppContext } from "../core/hono-types";
 import { adminOnly } from "../core/route-boundaries";
 import { setAIConfig, getAIConfig, setTranslationConfig } from "../utils/db-config";
 import { testAIModel } from "../utils/ai";
-import { testTranslationModel } from "../utils/translate";
 import { notify } from "../utils/webhook";
 import {
     buildCombinedConfigResponse,
@@ -62,35 +61,6 @@ export function ConfigService(): Hono {
 
         // Use unified test function
         const result = await wrapTime(c, 'ai_test', testAIModel(env, testConfig, testPrompt));
-        return c.json(result);
-    }, { format: 'json' }));
-
-    app.post('/test-translation', adminOnly(async (c: AppContext) => {
-        const env = c.get('env');
-        const serverConfig = c.get('serverConfig');
-        const body = await wrapTime(c, 'request_body', c.req.json()) as {
-            provider?: string;
-            model?: string;
-            api_url?: string;
-            api_key?: string;
-            language?: string;
-            testPrompt?: string;
-        };
-
-        const overrides: Record<string, any> = {};
-        if (body.provider !== undefined) overrides.provider = body.provider;
-        if (body.model !== undefined) overrides.model = body.model;
-        if (body.api_url !== undefined) overrides.api_url = body.api_url;
-        if (body.api_key !== undefined && body.api_key.trim()) overrides.api_key = body.api_key;
-
-        const language = body.language || 'ja';
-        const testPrompt = body.testPrompt?.trim() || "今天辛苦了！";
-
-        const result = await wrapTime(
-            c,
-            'translation_test',
-            testTranslationModel(env, serverConfig, overrides, testPrompt, language),
-        );
         return c.json(result);
     }, { format: 'json' }));
 

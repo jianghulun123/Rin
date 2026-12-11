@@ -52,19 +52,14 @@ export const AI_CONFIG_KEYS = [
 
 export const TRANSLATION_CONFIG_PREFIX = "translation.";
 
-export * from "./translation";
-
 export const TRANSLATION_CONFIG_KEYS = [
   `${TRANSLATION_CONFIG_PREFIX}enabled`,
-  `${TRANSLATION_CONFIG_PREFIX}provider`,
-  `${TRANSLATION_CONFIG_PREFIX}model`,
-  `${TRANSLATION_CONFIG_PREFIX}api_key`,
-  `${TRANSLATION_CONFIG_PREFIX}api_url`,
+  `${TRANSLATION_CONFIG_PREFIX}model_base_url`,
+  `${TRANSLATION_CONFIG_PREFIX}auto_translate`,
 ] as const;
 
 export const SENSITIVE_SERVER_CONFIG_FIELDS = [
   `${AI_CONFIG_PREFIX}api_key`,
-  `${TRANSLATION_CONFIG_PREFIX}api_key`,
 ] as const;
 
 export const DEFAULT_AI_CONFIG: AIConfig = {
@@ -79,12 +74,16 @@ export const TRANSLATION_LANGUAGES = ["ja", "en", "zh-TW", "de", "ru"] as const;
 
 export type TranslationLanguage = (typeof TRANSLATION_LANGUAGES)[number];
 
+/**
+ * Bergamot models are downloaded in the browser, so the mirror is configurable:
+ * self-hosters in regions where jsDelivr is slow can point this at their own copy.
+ */
+export const DEFAULT_TRANSLATION_MODEL_BASE_URL = "https://cdn.jsdelivr.net/npm/";
+
 export const DEFAULT_TRANSLATION_CONFIG: TranslationConfig = {
   enabled: false,
-  provider: "openai",
-  model: "gpt-4o-mini",
-  api_key: "",
-  api_url: "https://api.openai.com/v1",
+  model_base_url: DEFAULT_TRANSLATION_MODEL_BASE_URL,
+  auto_translate: true,
 };
 
 export class ConfigWrapper {

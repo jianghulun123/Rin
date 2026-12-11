@@ -29,11 +29,6 @@ export interface Feed {
   ai_summary: string;
   ai_summary_status: "idle" | "pending" | "processing" | "completed" | "failed";
   ai_summary_error: string;
-  translations: Array<{
-    language: string;
-    status: "idle" | "pending" | "processing" | "completed" | "failed";
-    error: string;
-  }>;
   hashtags: Array<{ id: number; name: string }>;
   user: {
     avatar: string | null;
@@ -289,20 +284,10 @@ export interface AIConfig {
 
 export interface TranslationConfig {
   enabled: boolean;
-  provider: string;
-  model: string;
-  api_key: string;
-  api_url: string;
-}
-
-export type FeedTranslationStatus = "idle" | "pending" | "processing" | "completed" | "failed";
-
-export interface FeedTranslation {
-  language: string;
-  status: FeedTranslationStatus;
-  title: string;
-  content: string;
-  error: string;
+  /** Base URL the browser downloads Bergamot models from. */
+  model_base_url: string;
+  /** Translate articles automatically once the reader's language is known. */
+  auto_translate: boolean;
 }
 
 // ============================================================================

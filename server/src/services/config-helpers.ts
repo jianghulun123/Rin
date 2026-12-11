@@ -7,7 +7,7 @@ import {
 } from "@rin/config";
 import {
   getFrontendAIEnabled,
-  getFrontendTranslationEnabled,
+  getFrontendTranslationSettings,
   readAIConfigFromMap,
   readTranslationConfigFromValues,
 } from "../utils/db-config";
@@ -243,10 +243,8 @@ export async function buildServerConfigResponse(
   configObj["ai_summary.api_key"] = aiConfig.api_key.length > 0 ? "••••••••" : "";
 
   configObj["translation.enabled"] = String(translationConfig.enabled);
-  configObj["translation.provider"] = translationConfig.provider;
-  configObj["translation.model"] = translationConfig.model;
-  configObj["translation.api_url"] = translationConfig.api_url;
-  configObj["translation.api_key"] = translationConfig.api_key.length > 0 ? "••••••••" : "";
+  configObj["translation.model_base_url"] = translationConfig.model_base_url;
+  configObj["translation.auto_translate"] = String(translationConfig.auto_translate);
 
   return maskSensitiveFields(configObj);
 }
@@ -263,14 +261,16 @@ export async function buildClientConfigResponse(
   const aiEnabled = profile
     ? await profile("client_ai_enabled", () => getFrontendAIEnabled(serverConfig))
     : await getFrontendAIEnabled(serverConfig);
-  const translationEnabled = profile
-    ? await profile("client_translation_enabled", () => getFrontendTranslationEnabled(serverConfig))
-    : await getFrontendTranslationEnabled(serverConfig);
+  const translation = profile
+    ? await profile("client_translation_enabled", () => getFrontendTranslationSettings(serverConfig))
+    : await getFrontendTranslationSettings(serverConfig);
 
   return {
     ...clientConfigData,
     "ai_summary.enabled": aiEnabled,
-    "translation.enabled": translationEnabled,
+    "translation.enabled": translation.enabled,
+    "translation.model_base_url": translation.model_base_url,
+    "translation.auto_translate": translation.auto_translate,
   };
 }
 

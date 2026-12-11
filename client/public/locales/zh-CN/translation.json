@@ -525,40 +525,49 @@
       "desc": "上传 WordPress 导出的 XML 文件",
       "title": "从 WordPress 导入"
     },
-      "translation": {
-        "title": "文章翻译",
-        "enable": {
-          "title": "启用文章翻译",
-          "desc": "按读者语言翻译文章正文并自动展示。"
-        },
-        "provider": {
-          "title": "提供方",
-          "desc": "用于翻译的 AI 服务。"
-        },
-        "model": {
-          "title": "翻译模型"
-        },
-        "api_key": {
-          "title": "API Key",
-          "set": "已配置",
-          "placeholder_set": "留空则保留已保存的密钥"
-        },
-        "api_url": {
-          "title": "API 地址"
-        },
-        "test": {
-          "title": "测试翻译",
-          "desc": "发送一句样例文本，验证接口、模型与密钥。",
-          "button": "测试",
-          "language": "目标语言",
-          "prompt": "测试文本",
-          "prompt_placeholder": "今天辛苦了！",
-          "success": "翻译成功",
-          "failed": "翻译失败",
-          "error": "翻译请求出错",
-          "http_error$status": "HTTP 状态：{{status}}"
-        }
+    "translation": {
+      "title": "文章翻译",
+      "engine_badge": "离线",
+      "enable": {
+        "title": "启用文章翻译",
+        "desc": "读者打开文章时，在浏览器本地翻译成其界面语言。"
+      },
+      "engine": {
+        "desc": "使用 Mozilla Bergamot 引擎在读者设备上运行，正文不会上传到任何服务器；首次翻译需下载对应语言模型，之后可离线使用。"
+      },
+      "model_source": {
+        "title": "模型下载源",
+        "desc": "Bergamot 模型的获取地址，默认使用 jsDelivr 上的 npm 包。",
+        "placeholder": "https://cdn.jsdelivr.net/npm/",
+        "hint": "每个语言对约 50 MB，下载后缓存在浏览器中；自建镜像可填写自己的地址。"
+      },
+      "auto": {
+        "title": "自动翻译",
+        "desc": "文章语言与读者界面语言不一致时自动开始翻译。"
+      },
+      "cache": {
+        "title": "本地模型缓存",
+        "desc": "查看已缓存的离线模型占用。",
+        "size": "已缓存 {{files}} 个文件，共 {{size}}",
+        "unknown": "统计中…",
+        "clear": "清除缓存",
+        "hint": "清除后下次翻译需要重新下载模型。"
+      },
+      "test": {
+        "title": "测试翻译",
+        "desc": "在浏览器中实际运行一次 Bergamot 翻译，首次会下载模型。",
+        "button": "测试",
+        "language": "目标语言",
+        "prompt": "测试文本",
+        "prompt_placeholder": "今天辛苦了！",
+        "preparing": "准备中…",
+        "downloading": "下载 {{pair}} 模型 {{percent}}%",
+        "translating": "翻译中 {{done}}/{{total}}",
+        "success": "翻译成功",
+        "failed": "翻译失败",
+        "unsupported": "当前语言对不支持离线翻译"
       }
+    }
   },
   "sitename": "站点名称",
   "sort_order": "排序",
@@ -792,15 +801,18 @@
   "sort_popular": "热门",
   "total_tags": "共 {{count}} 个标签",
   "anonymous": "匿名",
-    "article_translation": {
-      "label": "已翻译",
-      "show_original": "查看原文",
-      "show_translation": "查看译文",
-      "status": {
-        "failed": "翻译失败",
-        "idle": "未翻译",
-        "pending": "翻译已进入队列",
-        "processing": "翻译中"
-      }
+  "article_translation": {
+    "label": "已翻译",
+    "local_badge": "离线 · 本机生成",
+    "show_original": "查看原文",
+    "show_translation": "查看译文",
+    "translate": "翻译本文",
+    "retry": "重试",
+    "status": {
+      "available": "可离线翻译",
+      "downloading": "正在下载离线模型 {{percent}}%",
+      "translating": "本地翻译中 {{done}}/{{total}}",
+      "failed": "翻译失败"
     }
+  }
 }

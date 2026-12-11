@@ -95,7 +95,7 @@ export async function getAIConfigForFrontend(
     };
 }
 
-const TRANSLATION_CONFIG_FIELDS = ["enabled", "provider", "model", "api_key", "api_url"] as const;
+const TRANSLATION_CONFIG_FIELDS = ["enabled", "model_base_url", "auto_translate"] as const;
 
 export function readTranslationConfigFromValues(values: Record<string, unknown>): TranslationConfig {
     const config: TranslationConfig = { ...DEFAULT_TRANSLATION_CONFIG };
@@ -105,24 +105,14 @@ export function readTranslationConfigFromValues(values: Record<string, unknown>)
         config.enabled = enabled === true || enabled === "true";
     }
 
-    const provider = values[TRANSLATION_CONFIG_PREFIX + "provider"];
-    if (typeof provider === "string" && provider.trim()) {
-        config.provider = provider.trim();
+    const modelBaseUrl = values[TRANSLATION_CONFIG_PREFIX + "model_base_url"];
+    if (typeof modelBaseUrl === "string" && modelBaseUrl.trim()) {
+        config.model_base_url = modelBaseUrl.trim();
     }
 
-    const model = values[TRANSLATION_CONFIG_PREFIX + "model"];
-    if (typeof model === "string" && model.trim()) {
-        config.model = model.trim();
-    }
-
-    const apiKey = values[TRANSLATION_CONFIG_PREFIX + "api_key"];
-    if (typeof apiKey === "string" && apiKey.trim()) {
-        config.api_key = apiKey;
-    }
-
-    const apiUrl = values[TRANSLATION_CONFIG_PREFIX + "api_url"];
-    if (typeof apiUrl === "string" && apiUrl.trim()) {
-        config.api_url = apiUrl.trim();
+    const autoTranslate = values[TRANSLATION_CONFIG_PREFIX + "auto_translate"];
+    if (autoTranslate != null) {
+        config.auto_translate = autoTranslate === true || autoTranslate === "true";
     }
 
     return config;
@@ -147,6 +137,17 @@ export async function getFrontendTranslationEnabled(config: ConfigReader): Promi
     return enabled == null ? DEFAULT_TRANSLATION_CONFIG.enabled : enabled === true || enabled === "true";
 }
 
+export async function getFrontendTranslationSettings(
+    config: ConfigReader,
+): Promise<{ enabled: boolean; model_base_url: string; auto_translate: boolean }> {
+    const translationConfig = await getTranslationConfig(config);
+    return {
+        enabled: translationConfig.enabled,
+        model_base_url: translationConfig.model_base_url,
+        auto_translate: translationConfig.auto_translate,
+    };
+}
+
 export async function setTranslationConfig(
     config: ConfigWriter,
     updates: Partial<TranslationConfig>,
@@ -154,11 +155,6 @@ export async function setTranslationConfig(
     for (const field of TRANSLATION_CONFIG_FIELDS) {
         const value = updates[field];
         if (value === undefined) {
-            continue;
-        }
-
-        // Keep the stored key when the admin leaves the masked placeholder untouched.
-        if (field === "api_key" && typeof value === "string" && value.trim() === "") {
             continue;
         }
 

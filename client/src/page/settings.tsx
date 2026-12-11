@@ -63,7 +63,6 @@ export function Settings() {
   const [draft, setDraft] = useState<SettingsDraft>({ clientConfig: {}, serverConfig: {} });
   const [initialDraft, setInitialDraft] = useState<SettingsDraft>({ clientConfig: {}, serverConfig: {} });
   const [hasStoredAiApiKey, setHasStoredAiApiKey] = useState(false);
-  const [hasStoredTranslationApiKey, setHasStoredTranslationApiKey] = useState(false);
   const ref = useRef(false);
   const initialDraftRef = useRef<SettingsDraft>({ clientConfig: {}, serverConfig: {} });
   const { showAlert, AlertUI } = useAlert();
@@ -80,7 +79,6 @@ export function Settings() {
         setInitialDraft(state.draft);
         initialDraftRef.current = state.draft;
         setHasStoredAiApiKey(state.hasStoredAiApiKey);
-        setHasStoredTranslationApiKey(state.hasStoredTranslationApiKey);
         mergeSessionConfig(state.draft.clientConfig);
         applyThemeColor(getDraftThemeColor(state.draft));
       })
@@ -99,10 +97,7 @@ export function Settings() {
 
   const { clientConfig, serverConfig } = useMemo(() => createSettingsConfigWrappers(draft), [draft]);
   const aiValue = useMemo(() => buildAIConfigDraftValue(draft, hasStoredAiApiKey), [draft, hasStoredAiApiKey]);
-  const translationValue = useMemo(
-    () => buildTranslationConfigDraftValue(draft, hasStoredTranslationApiKey),
-    [draft, hasStoredTranslationApiKey],
-  );
+  const translationValue = useMemo(() => buildTranslationConfigDraftValue(draft), [draft]);
   const hasUnsavedChanges = !areSettingsDraftsEqual(draft, initialDraft);
   const themeColorValue = normalizeThemeColor(String(clientConfig.get("theme.color") ?? "#fc466b"));
   const feedLayoutValue = normalizeFeedLayout(String(clientConfig.get("feed.layout") ?? "list"));
@@ -127,9 +122,6 @@ export function Settings() {
       setInitialDraft(state.draft);
       initialDraftRef.current = state.draft;
       setHasStoredAiApiKey(state.hasStoredAiApiKey || aiValue.apiKey.trim().length > 0);
-      setHasStoredTranslationApiKey(
-        state.hasStoredTranslationApiKey || translationValue.apiKey.trim().length > 0,
-      );
       mergeSessionConfig(state.draft.clientConfig);
       window.dispatchEvent(new Event("storage"));
       showAlert(t("settings.ai_summary.save_success"));
@@ -665,17 +657,11 @@ export function Settings() {
               if (updates.enabled !== undefined) {
                 setConfigValue("server", "translation.enabled", updates.enabled);
               }
-              if (updates.provider !== undefined) {
-                setConfigValue("server", "translation.provider", updates.provider);
+              if (updates.modelBaseUrl !== undefined) {
+                setConfigValue("server", "translation.model_base_url", updates.modelBaseUrl);
               }
-              if (updates.model !== undefined) {
-                setConfigValue("server", "translation.model", updates.model);
-              }
-              if (updates.apiUrl !== undefined) {
-                setConfigValue("server", "translation.api_url", updates.apiUrl);
-              }
-              if (updates.apiKey !== undefined) {
-                setConfigValue("server", "translation.api_key", updates.apiKey);
+              if (updates.autoTranslate !== undefined) {
+                setConfigValue("server", "translation.auto_translate", updates.autoTranslate);
               }
             }}
           />

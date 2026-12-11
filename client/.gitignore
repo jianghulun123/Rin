@@ -25,3 +25,6 @@ dist-ssr
 *.sw?
 
 public/locales/**/*_old.json
+
+# Bergamot engine assets are copied from node_modules by scripts/copy-bergamot.mjs
+public/bergamot/

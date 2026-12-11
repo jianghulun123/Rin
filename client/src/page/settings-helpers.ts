@@ -1,6 +1,7 @@
 import { ConfigWrapper } from "@rin/config";
 import type { TFunction } from "i18next";
 import { client, endpoint } from "../app/runtime";
+import { ensurePowToken, getPowToken } from "../pow/client";
 import { defaultClientConfig, defaultServerConfig } from "../state/config";
 import { headersWithAuth } from "../utils/auth";
 
@@ -14,7 +15,6 @@ export type SettingsDraft = {
 export type SettingsLoadState = {
   draft: SettingsDraft;
   hasStoredAiApiKey: boolean;
-  hasStoredTranslationApiKey: boolean;
 };
 
 export const AI_PROVIDER_PRESETS = [
@@ -57,14 +57,9 @@ export function normalizeSettingsState(
   const clientConfig = { ...(data?.clientConfig ?? {}) };
   const serverConfig = { ...(data?.serverConfig ?? {}) };
   const hasStoredAiApiKey = serverConfig["ai_summary.api_key"] === MASKED_SECRET;
-  const hasStoredTranslationApiKey = serverConfig["translation.api_key"] === MASKED_SECRET;
 
   if (hasStoredAiApiKey) {
     serverConfig["ai_summary.api_key"] = "";
-  }
-
-  if (hasStoredTranslationApiKey) {
-    serverConfig["translation.api_key"] = "";
   }
 
   return {
@@ -73,7 +68,6 @@ export function normalizeSettingsState(
       serverConfig,
     },
     hasStoredAiApiKey,
-    hasStoredTranslationApiKey,
   };
 }
 
@@ -93,12 +87,26 @@ export async function uploadFavicon(file: File, t: TFunction, showAlert: (messag
 
   const formData = new FormData();
   formData.append("file", file);
-  const response = await fetch(`${endpoint}/api/favicon`, {
-    method: "POST",
-    headers: headersWithAuth(),
-    body: formData,
-    credentials: "include",
-  });
+  let powToken = getPowToken();
+  const send = () =>
+    fetch(`${endpoint}/api/favicon`, {
+      method: "POST",
+      headers: {
+        ...headersWithAuth(),
+        ...(powToken ? { "x-rin-pow": powToken } : {}),
+      },
+      body: formData,
+      credentials: "include",
+    });
+
+  let response = await send();
+  if (response.status === 428) {
+    const freshToken = await ensurePowToken(true);
+    if (freshToken) {
+      powToken = freshToken;
+      response = await send();
+    }
+  }
 
   if (response.ok) {
     showAlert(t("settings.favicon.update.success"));
@@ -206,19 +214,15 @@ export function buildAIConfigDraftValue(
   };
 }
 
-export function buildTranslationConfigDraftValue(
-  draft: SettingsDraft,
-  hasStoredTranslationApiKey: boolean,
-) {
+export function buildTranslationConfigDraftValue(draft: SettingsDraft) {
   const serverConfig = draft.serverConfig;
 
   return {
     enabled: serverConfig["translation.enabled"] === true || serverConfig["translation.enabled"] === "true",
-    provider: String(serverConfig["translation.provider"] ?? "openai"),
-    model: String(serverConfig["translation.model"] ?? "gpt-4o-mini"),
-    apiKey: String(serverConfig["translation.api_key"] ?? ""),
-    apiKeySet: hasStoredTranslationApiKey || String(serverConfig["translation.api_key"] ?? "").trim().length > 0,
-    apiUrl: String(serverConfig["translation.api_url"] ?? ""),
+    modelBaseUrl: String(serverConfig["translation.model_base_url"] ?? ""),
+    autoTranslate:
+      serverConfig["translation.auto_translate"] === true ||
+      serverConfig["translation.auto_translate"] === "true",
   };
 }
 

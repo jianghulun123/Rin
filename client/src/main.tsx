@@ -7,8 +7,10 @@ import './index.css'
 import './components.css'
 import { GlobalErrorBoundary } from './components/error-boundary.tsx'
 import { bootstrapApp } from './app/bootstrap'
+import { startProofOfWork } from './pow/client'
 
 bootstrapApp()
+startProofOfWork()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

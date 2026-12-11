@@ -12,6 +12,12 @@ declare global {
     TURNSTILE_SECRET?: string;
     /** siteverify 返回 hostname 的白名单，逗号分隔；留空则跳过 hostname 校验 */
     TURNSTILE_HOSTNAMES?: string;
+    /** 是否启用浏览器工作量校验；默认启用，设为 false 关闭 */
+    POW_ENABLED?: string;
+    /** PoW 签名密钥；留空时回退到 JWT_SECRET */
+    POW_SECRET?: string;
+    /** 需要的前导零位数，默认 16，范围 8–22 */
+    POW_DIFFICULTY?: string;
   }
 }
 
