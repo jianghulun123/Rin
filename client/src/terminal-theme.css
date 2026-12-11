@@ -519,10 +519,6 @@ html[data-site-theme="terminal"] .linefield-drift {
   animation: none;
 }
 
-html[data-site-theme="terminal"] .linefield-card img {
-  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.4) contrast(1.1);
-}
-
 /* ---------- Markdown: command output with 16px indentation ---------- */
 
 html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) {
@@ -668,7 +664,6 @@ html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) img {
   border-radius: 2px !important;
   padding: 4px;
   background: var(--terminal-panel);
-  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.4) contrast(1.1);
 }
 
 html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) .markdown-alert {
@@ -707,14 +702,14 @@ html[data-site-theme="terminal"] .table td {
   border-color: var(--terminal-border) !important;
 }
 
-/* ---------- Images outside markdown: CRT duotone ---------- */
+/* ---------- Images: keep original colors ---------- */
 
 html[data-site-theme="terminal"] img {
-  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(1.9) contrast(1.12) brightness(0.62);
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
 
 html[data-site-theme="terminal"] .site-header-shell img {
-  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(1.9) contrast(1.12) brightness(0.62);
   border-radius: 2px !important;
 }
 

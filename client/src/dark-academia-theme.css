@@ -437,7 +437,6 @@ html[data-site-theme="dark-academia"] .site-header-shell a[aria-label="home"] > 
 html[data-site-theme="dark-academia"] .site-header-shell img {
   border-radius: 50% !important;
   border: 1px solid rgb(139 115 85 / 0.4);
-  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
 }
 
 html[data-site-theme="dark-academia"] .site-header-shell input {
@@ -737,10 +736,6 @@ html[data-site-theme="dark-academia"] .linefield-card .text-gray-400 {
   color: var(--academia-umber) !important;
 }
 
-html[data-site-theme="dark-academia"] .linefield-card img {
-  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
-}
-
 /* ---------- Markdown: printed on paper ---------- */
 
 html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) {
@@ -908,7 +903,6 @@ html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) img {
   padding: 8px;
   background: #efe7d4;
   box-shadow: 0 4px 14px rgb(61 43 31 / 0.08);
-  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
 }
 
 html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) .markdown-alert {
@@ -938,10 +932,11 @@ html[data-site-theme="dark-academia"] .table td {
   border-color: rgb(139 115 85 / 0.3) !important;
 }
 
-/* ---------- Imagery: warm, low-saturation plate photography ---------- */
+/* ---------- Imagery: keep the original colors, frame only ---------- */
 
 html[data-site-theme="dark-academia"] img {
-  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
 
 /* ---------- Slow, candle-like interaction ---------- */
