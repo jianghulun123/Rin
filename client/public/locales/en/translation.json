@@ -386,7 +386,12 @@
       },
       "model": {
         "title": "Model",
-        "desc": "Select or enter model name"
+        "desc": "Select or enter model name",
+        "sync_loading": "Loading the latest models from Cloudflare…",
+        "sync_synced": "Synced {{count}} models from Cloudflare",
+        "sync_failed": "Cloudflare list unavailable; using the built-in list",
+        "sync_builtin": "Using the built-in model list. Configure Cloudflare credentials to sync live.",
+        "sync_hint": "Open the list to sync the latest Workers AI models"
       },
       "api_key": {
         "title": "API Key",

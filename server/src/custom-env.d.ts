@@ -18,6 +18,12 @@ declare global {
     POW_SECRET?: string;
     /** 需要的前导零位数，默认 16，范围 8–22 */
     POW_DIFFICULTY?: string;
+    /** Cloudflare 账户 ID，用于同步 Workers AI 模型列表 */
+    CLOUDFLARE_ACCOUNT_ID?: string;
+    /** 具备 Workers AI Read 权限的 API Token（优先使用） */
+    CLOUDFLARE_AI_API_TOKEN?: string;
+    /** 回退用的 Cloudflare API Token，需要 Workers AI Read 权限 */
+    CLOUDFLARE_API_TOKEN?: string;
   }
 }
 

@@ -376,7 +376,12 @@
       },
       "model": {
         "title": "モデル",
-        "desc": "モデル名を選択または入力"
+        "desc": "モデル名を選択または入力",
+        "sync_loading": "Cloudflare から最新モデルを取得中…",
+        "sync_synced": "Cloudflare から {{count}} 件のモデルを同期しました",
+        "sync_failed": "Cloudflare の一覧を取得できないため、内蔵リストを使用します",
+        "sync_builtin": "内蔵モデルリストを使用中です。Cloudflare の認証情報を設定すると同期できます。",
+        "sync_hint": "リストを開くと最新の Workers AI モデルを同期します"
       },
       "api_key": {
         "title": "API キー",

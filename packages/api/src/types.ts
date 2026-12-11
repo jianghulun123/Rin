@@ -282,6 +282,18 @@ export interface AIConfig {
   api_url: string;
 }
 
+export interface AIModelInfo {
+  id: string;
+  name: string;
+  description?: string;
+}
+
+export interface AIModelListResponse {
+  source: 'cloudflare' | 'builtin';
+  models: AIModelInfo[];
+  warning?: string;
+}
+
 export interface TranslationConfig {
   enabled: boolean;
   /** Base URL the browser downloads Bergamot models from. */

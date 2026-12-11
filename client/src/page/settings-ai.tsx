@@ -6,6 +6,7 @@ import {
   SettingsCardHeader,
   SettingsCardRow,
 } from "@rin/ui";
+import type { AIModelInfo } from "@rin/api";
 import * as Switch from "@radix-ui/react-switch";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -41,8 +42,34 @@ export function AISummarySettings({
   const { t } = useTranslation();
   const [testStatus, setTestStatus] = useState<"idle" | "testing" | "success" | "error">("idle");
   const [testResult, setTestResult] = useState<{ success?: boolean; response?: string; error?: string; details?: string } | null>(null);
+  const [workerModels, setWorkerModels] = useState<AIModelInfo[]>([]);
+  const [workerModelSource, setWorkerModelSource] = useState<"cloudflare" | "builtin" | null>(null);
+  const [workerModelsStatus, setWorkerModelsStatus] = useState<"idle" | "loading" | "error">("idle");
   const { AlertUI } = useAlert();
   const providerFields = getAIProviderFields(value.provider);
+
+  const loadWorkerModels = async () => {
+    if (value.provider !== "worker-ai" || workerModelsStatus === "loading") {
+      return;
+    }
+
+    setWorkerModelsStatus("loading");
+    const { data, error } = await client.config.listAIModels(true);
+
+    if (error) {
+      setWorkerModelsStatus("error");
+      return;
+    }
+
+    if (data?.models?.length) {
+      setWorkerModels(data.models);
+      setWorkerModelSource(data.source);
+      setWorkerModelsStatus("idle");
+      return;
+    }
+
+    setWorkerModelsStatus("error");
+  };
 
   const handleProviderChange = (nextProvider: string) => {
     const preset = getAIProviderPreset(nextProvider);
@@ -98,7 +125,21 @@ export function AISummarySettings({
     }
   };
 
-  const modelOptions = AI_MODEL_PRESETS[value.provider] || [];
+  const fallbackModels = AI_MODEL_PRESETS[value.provider] || [];
+  const modelOptions =
+    value.provider === "worker-ai" && workerModels.length > 0
+      ? workerModels
+      : fallbackModels.map((modelId) => ({ id: modelId, name: modelId }));
+  const syncLabel =
+    workerModelsStatus === "loading"
+      ? t("settings.ai_summary.model.sync_loading")
+      : workerModelsStatus === "error"
+        ? t("settings.ai_summary.model.sync_failed")
+        : workerModelSource === "cloudflare"
+          ? t("settings.ai_summary.model.sync_synced", { count: workerModels.length })
+          : workerModelSource === "builtin"
+            ? t("settings.ai_summary.model.sync_builtin")
+            : t("settings.ai_summary.model.sync_hint");
 
   return (
     <>
@@ -148,15 +189,23 @@ export function AISummarySettings({
                       onChange({ model: nextValue });
                     }}
                     options={modelOptions.map((option) => ({
-                      label: option,
-                      value: option,
+                      label: option.name || option.id,
+                      value: option.id,
                     }))}
                     placeholder={t("settings.ai_summary.model.desc")}
                     searchPlaceholder={t("settings.ai_summary.model.desc")}
                     emptyLabel={t("no_more")}
                     allowCustomValue
                     customValueLabel={(nextValue) => `${t("update.title")}: ${nextValue}`}
+                    onOpenChange={(open) => {
+                      if (open) {
+                        void loadWorkerModels();
+                      }
+                    }}
                   />
+                  {value.provider === "worker-ai" ? (
+                    <p className="text-xs t-secondary">{syncLabel}</p>
+                  ) : null}
                 </div>
                 {providerFields.requiresApiKey ? (
                   <div className="space-y-2">

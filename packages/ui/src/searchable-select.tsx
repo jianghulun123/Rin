@@ -15,6 +15,7 @@ export function SearchableSelect({
   customValueLabel,
   allowCustomValue = false,
   searchable = true,
+  onOpenChange,
   className,
 }: {
   value: string;
@@ -26,9 +27,12 @@ export function SearchableSelect({
   customValueLabel?: (value: string) => string;
   allowCustomValue?: boolean;
   searchable?: boolean;
+  onOpenChange?: (open: boolean) => void;
   className?: string;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -36,6 +40,7 @@ export function SearchableSelect({
     function handlePointerDown(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) {
         setIsOpen(false);
+        onOpenChangeRef.current?.(false);
       }
     }
 
@@ -75,8 +80,10 @@ export function SearchableSelect({
         type="button"
         className="flex w-full items-center justify-between gap-3 rounded-xl border border-black/10 bg-w px-4 py-3 text-left text-sm t-primary transition-colors hover:border-black/20 focus:outline-none focus:ring-2 focus:ring-theme/20 dark:border-white/10 dark:hover:border-white/20"
         onClick={() => {
-          setIsOpen((current) => !current);
+          const nextOpen = !isOpen;
+          setIsOpen(nextOpen);
           setQuery(value);
+          onOpenChange?.(nextOpen);
         }}
       >
         <span className={`min-w-0 truncate ${buttonLabel ? "t-primary" : "text-neutral-400 dark:text-neutral-500"}`}>

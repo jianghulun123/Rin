@@ -386,7 +386,12 @@
       },
       "model": {
         "title": "模型",
-        "desc": "選擇或輸入模型名稱"
+        "desc": "選擇或輸入模型名稱",
+        "sync_loading": "正在從 Cloudflare 取得最新模型…",
+        "sync_synced": "已從 Cloudflare 同步 {{count}} 個模型",
+        "sync_failed": "Cloudflare 列表取得失敗，已使用內建列表",
+        "sync_builtin": "正在使用內建模型列表，設定 Cloudflare 憑證後可自動同步。",
+        "sync_hint": "點擊列表可從 Cloudflare 同步最新 Workers AI 模型"
       },
       "api_key": {
         "title": "API Key",

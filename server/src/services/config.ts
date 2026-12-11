@@ -4,6 +4,7 @@ import type { AppContext } from "../core/hono-types";
 import { adminOnly } from "../core/route-boundaries";
 import { setAIConfig, getAIConfig, setTranslationConfig } from "../utils/db-config";
 import { testAIModel } from "../utils/ai";
+import { listWorkerAIModels } from "../utils/ai-models";
 import { notify } from "../utils/webhook";
 import {
     buildCombinedConfigResponse,
@@ -147,6 +148,12 @@ export function ConfigService(): Hono {
 
         return c.json(await wrapTime(c, 'health_check', buildHealthCheckResponse(clientConfig, serverConfig, env)));
     }));
+
+    // GET /config/ai/models - Live Workers AI model list with built-in fallback
+    app.get('/ai/models', adminOnly(async (c: AppContext) => {
+        const refresh = c.req.query('refresh') === '1';
+        return c.json(await wrapTime(c, 'ai_models', listWorkerAIModels(c.get('env'), refresh)));
+    }, { format: 'json' }));
 
     app.get('/queue-status', adminOnly(async (c: AppContext) => {
         const db = c.get('db');

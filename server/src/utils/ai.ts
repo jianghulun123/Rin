@@ -33,6 +33,16 @@ const AI_PROVIDER_URLS: Record<string, string> = {
 
 // Cloudflare Worker AI models mapping (short name -> full model ID)
 export const WORKER_AI_MODELS: Record<string, string> = {
+    // Current recommended aliases
+    "llama-3.1-8b-fast": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "llama-3.3-70b": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "llama-3.1-8b": "@cf/meta/llama-3.1-8b-instruct",
+    "gemma-4-26b": "@cf/google/gemma-4-26b-a4b-it",
+    "qwen3.8-27b": "@cf/qwen/qwen3.8-27b",
+    "glm-4.7-flash": "@cf/zai-org/glm-4.7-flash",
+    "gpt-oss-120b": "@cf/openai/gpt-oss-120b",
+    "deepseek-v4.1-flash": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    // Legacy aliases kept so saved configurations keep working
     "llama-3-8b": "@cf/meta/llama-3-8b-instruct",
     "llama-3-1-8b": "@cf/meta/llama-3.1-8b-instruct",
     "llama-2-7b": "@cf/meta/llama-2-7b-chat-int8",

@@ -147,6 +147,29 @@ describe("ConfigService", () => {
             expect(typeof data.summary.success).toBe("number");
         });
 
+        it("should require admin for the AI model list", async () => {
+            const res = await app.request("/ai/models", { method: "GET" });
+            expect(res.status).toBe(401);
+        });
+
+        it("should return built-in AI models without Cloudflare credentials", async () => {
+            const res = await app.request("/ai/models", {
+                method: "GET",
+                headers: {
+                    Authorization: "Bearer mock_token_1",
+                },
+            });
+
+            expect(res.status).toBe(200);
+            const data = await res.json() as {
+                source: string;
+                models: Array<{ id: string; name: string }>;
+            };
+            expect(data.source).toBe("builtin");
+            expect(data.models.length).toBeGreaterThan(0);
+            expect(data.models.every((model) => model.id.startsWith("@cf/"))).toBe(true);
+        });
+
         it("should mark default password login as danger", async () => {
             env.ADMIN_USERNAME = "admin" as any;
             env.ADMIN_PASSWORD = "admin123" as any;

@@ -30,6 +30,7 @@ import type {
   ConfigType,
   ConfigResponse,
   AIConfig,
+  AIModelListResponse,
   UploadResponse,
   AuthStatus,
   LoginRequest,
@@ -152,6 +153,7 @@ export type {
   ConfigType,
   ConfigResponse,
   AIConfig,
+  AIModelListResponse,
   UploadResponse,
   AuthStatus,
   LoginRequest,
@@ -533,6 +535,11 @@ class ConfigAPI {
 
   async deleteQueueTask(feedId: number): Promise<ApiResponse<QueueTaskActionResponse>> {
     return this.http.delete<QueueTaskActionResponse>(`/api/config/queue-status/${feedId}`);
+  }
+
+  // GET /api/config/ai/models - Live Workers AI model list
+  async listAIModels(refresh = false): Promise<ApiResponse<AIModelListResponse>> {
+    return this.http.get<AIModelListResponse>(`/api/config/ai/models${refresh ? "?refresh=1" : ""}`);
   }
 
   // POST /api/config/test-ai - Test AI model configuration
