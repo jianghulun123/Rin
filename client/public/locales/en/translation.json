@@ -175,7 +175,8 @@
   },
   "feed_card": {
     "published$time": "Published at {{time}}",
-    "updated$time": "Updated at {{time}}"
+    "updated$time": "Updated at {{time}}",
+    "read": "Read article"
   },
   "footer": {
     "rss": "RSS Subscription Link"
@@ -488,11 +489,13 @@
       "desc": "Choose the visual treatment used by article cards across feed, search, and tag lists",
       "options": {
         "default": "Default",
-        "editorial": "Editorial"
+        "editorial": "Editorial",
+        "linefield": "Quantized line field"
       },
       "preview": {
         "default": "The current compact card with a simple surface and minimal framing.",
-        "editorial": "A more expressive card with a tinted surface, stronger hierarchy, and gallery-like framing."
+        "editorial": "A more expressive card with a tinted surface, stronger hierarchy, and gallery-like framing.",
+        "linefield": "A mechanical field of four line weights sampled from the article, with serif display type and monospace coordinates."
       }
     },
     "feed_layout": {

@@ -175,7 +175,8 @@
   },
   "feed_card": {
     "published$time": "{{time}} 发布",
-    "updated$time": "{{time}} 更新"
+    "updated$time": "{{time}} 更新",
+    "read": "阅读文章"
   },
   "footer": {
     "rss": "RSS 订阅链接"
@@ -488,11 +489,13 @@
       "desc": "选择文章列表、搜索结果和标签页中卡片的视觉风格",
       "options": {
         "default": "默认",
-        "editorial": "杂志风"
+        "editorial": "杂志风",
+        "linefield": "量化线场风"
       },
       "preview": {
         "default": "当前这套紧凑卡片，表面处理简单，干净直接。",
-        "editorial": "更有展示感的卡片，带轻微主题染色、更强层级和类似画册的 framing。"
+        "editorial": "更有展示感的卡片，带轻微主题染色、更强层级和类似画册的 framing。",
+        "linefield": "把文章采样成四档线宽的机械线场，衬线大标题与等宽坐标标签形成对位。"
       }
     },
     "feed_layout": {

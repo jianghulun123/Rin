@@ -175,7 +175,8 @@
   },
   "feed_card": {
     "published$time": "{{time}} 發布",
-    "updated$time": "{{time}} 更新"
+    "updated$time": "{{time}} 更新",
+    "read": "閱讀文章"
   },
   "footer": {
     "rss": "RSS 訂閱連結"
@@ -488,11 +489,13 @@
       "desc": "選擇文章列表、搜尋結果與標籤頁中卡片的視覺風格",
       "options": {
         "default": "預設",
-        "editorial": "雜誌風"
+        "editorial": "雜誌風",
+        "linefield": "量化線場風"
       },
       "preview": {
         "default": "目前這套緊湊卡片，表面乾淨，裝飾最少。",
-        "editorial": "更有展示感的卡片，帶有淡淡主題染色、更強層次，以及類似畫冊的 framing。"
+        "editorial": "更有展示感的卡片，帶有淡淡主題染色、更強層次，以及類似畫冊的 framing。",
+        "linefield": "把文章取樣成四檔線寬的機械線場，襯線大標題與等寬座標標籤形成對位。"
       }
     },
     "feed_layout": {

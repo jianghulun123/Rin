@@ -8,3 +8,23 @@
         box-shadow: 0 10px 24px rgb(var(--rin-border-rgb) / 0.12);
     }
 }
+
+@keyframes linefield-drift {
+    from {
+        transform: translateX(-2px);
+    }
+
+    to {
+        transform: translateX(2px);
+    }
+}
+
+.linefield-drift {
+    animation: linefield-drift 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .linefield-drift {
+        animation: none;
+    }
+}

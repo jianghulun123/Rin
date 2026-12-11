@@ -88,8 +88,8 @@ export function HashtagPage({ name }: { name: string }) {
                         <Waiting for={status === 'idle'}>
                             {hashtagFeeds.length > 0 ? (
                                 <div className={feedListClassValue}>
-                                    {hashtagFeeds.map(({ id, ...feed }: any) => (
-                                        <FeedCard key={id} id={id} {...feed} />
+                                    {hashtagFeeds.map(({ id, ...feed }: any, index: number) => (
+                                        <FeedCard key={id} id={id} index={index} layout={siteConfig.feedLayout} {...feed} />
                                     ))}
                                 </div>
                             ) : (

@@ -7,7 +7,9 @@ import { drawBlurhashToCanvas } from "../utils/blurhash";
 import { parseImageUrlMetadata } from "../utils/image-upload";
 import { useImageLoadState } from "../utils/use-image-load-state";
 import { type FeedCardVariant, normalizeFeedCardVariant } from "./feed-card-options";
+import type { FeedLayout } from "./feed-layout-options";
 import { useSiteConfig } from "../hooks/useSiteConfig";
+import { buildLineField, lineFieldThemeIndex } from "../utils/linefield";
 
 function FeedCardImage({ src, variant }: { src: string; variant: FeedCardVariant }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -86,6 +88,13 @@ const FEED_CARD_STYLES: Record<
         summary: "line-clamp-4 text-pretty text-[13px] leading-6 text-neutral-600 dark:text-neutral-300",
         title: "break-words text-lg font-semibold tracking-[-0.02em] text-neutral-900 dark:text-white text-pretty overflow-hidden [overflow-wrap:anywhere]",
     },
+    linefield: {
+        card: "",
+        imageWrap: "",
+        meta: "",
+        summary: "",
+        title: "",
+    },
 };
 
 export type FeedCardProps = {
@@ -101,13 +110,166 @@ export type FeedCardProps = {
     updatedAt: Date;
     preview?: boolean;
     variant?: FeedCardVariant;
+    layout?: FeedLayout;
+    index?: number;
 };
 
-export function FeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt, preview = false, variant }: FeedCardProps) {
+const LINE_FIELD_THEMES = [
+    { background: "#eeeeeb", foreground: "#202220", muted: "#686b64", border: "#d9dbd5" },
+    { background: "#2152e7", foreground: "#fafaf8", muted: "rgba(250,250,248,0.76)", border: "rgba(250,250,248,0.42)" },
+    { background: "#111212", foreground: "#fafaf8", muted: "rgba(250,250,248,0.66)", border: "rgba(250,250,248,0.32)" },
+] as const;
+
+export function QuantizedLineFieldCard({
+    id,
+    title,
+    summary,
+    hashtags,
+    draft,
+    listed,
+    top,
+    createdAt,
+    updatedAt,
+    preview = false,
+    index,
+    layout,
+}: FeedCardProps) {
+    const { t } = useTranslation();
+    const safeHashtags = Array.isArray(hashtags) ? hashtags : [];
+    const paletteIndex = (preview ? 0 : (index ?? lineFieldThemeIndex(`${id}:${title}`)) % 3) as 0 | 1 | 2;
+    const theme = LINE_FIELD_THEMES[paletteIndex];
+    const bars = buildLineField(`${id}:${title}`);
+    const badges = [
+        draft === 1 ? t("draft") : null,
+        listed === 0 ? t("unlisted") : null,
+        top === 1 ? t("article.top.title") : null,
+    ].filter(Boolean);
+
+    const field = (
+        <div
+            className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 motion-reduce:!transform-none motion-reduce:transition-none"
+            aria-hidden="true"
+        >
+            <div className="linefield-drift absolute inset-0">
+                <div className="flex h-full w-full items-stretch justify-between gap-0.5 px-7 sm:gap-1">
+                    {bars.map((width, barIndex) => (
+                        <span
+                            key={barIndex}
+                            className="block shrink-0"
+                            style={{
+                                width: `${width}px`,
+                                backgroundColor: theme.foreground,
+                                opacity: 0.27,
+                            }}
+                        />
+                    ))}
+                </div>
+                <span
+                    className="absolute inset-y-0 left-[64%] w-[2px]"
+                    style={{ backgroundColor: "#267dff", opacity: 0.72 }}
+                />
+            </div>
+        </div>
+    );
+
+    const body = (
+        <>
+            <div
+                className="relative flex items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.08em]"
+                style={{ color: theme.muted, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
+            >
+                <span className="truncate">LINE FIELD / {String((index ?? 0) + 1).padStart(2, "0")}</span>
+                <span className="shrink-0">
+                    {createdAt === updatedAt ? timeago(createdAt) : t("feed_card.published$time", { time: timeago(createdAt) })}
+                </span>
+            </div>
+
+            <div className="relative mt-auto pt-16">
+                {badges.length > 0 ? (
+                    <div className="mb-3 flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.08em]" style={{ color: theme.muted }}>
+                        {badges.map((badge) => <span key={badge}>{badge}</span>)}
+                    </div>
+                ) : null}
+                <h2
+                    className="line-clamp-4 break-words text-[clamp(28px,4vw,36px)] leading-[1.02] tracking-[-0.02em] [overflow-wrap:anywhere]"
+                    style={{ fontFamily: "Georgia, 'Songti SC', 'Times New Roman', serif" }}
+                >
+                    {title}
+                </h2>
+                <p className="mt-4 line-clamp-3 max-w-[46ch] text-[14px] leading-6" style={{ color: theme.muted }}>
+                    {summary}
+                </p>
+                <span
+                    className="mt-7 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[14px] transition-colors duration-150 group-hover:!border-[#267dff]"
+                    style={{ borderColor: theme.border, color: theme.foreground }}
+                >
+                    {t("feed_card.read")}
+                    <span aria-hidden="true">↗</span>
+                </span>
+            </div>
+        </>
+    );
+
+    return (
+        <div
+            className={`group relative flex w-full flex-col overflow-hidden rounded-[17px] p-7 transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(32,34,32,0.08)] motion-reduce:transition-none ${
+                layout === "masonry" ? "aspect-[0.7] min-h-[460px]" : "min-h-[460px]"
+            }`}
+            style={{ backgroundColor: theme.background, color: theme.foreground }}
+        >
+            {field}
+            {preview ? (
+                <div className="relative flex flex-1 flex-col">{body}</div>
+            ) : (
+                <Link
+                    href={`/feed/${id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#267dff] focus-visible:ring-offset-4"
+                >
+                    {body}
+                </Link>
+            )}
+            {safeHashtags.length > 0 ? (
+                <div
+                    className="relative mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t pt-4"
+                    style={{ borderColor: theme.border }}
+                >
+                    {safeHashtags.map(({ name }, tagIndex) => (
+                        <HashTag key={tagIndex} name={name} plain={preview} className="!text-current" />
+                    ))}
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+
+export function FeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt, preview = false, variant, index, layout }: FeedCardProps) {
     const { t } = useTranslation();
     const siteConfig = useSiteConfig();
     const safeHashtags = Array.isArray(hashtags) ? hashtags : [];
     const activeVariant = normalizeFeedCardVariant(variant ?? siteConfig.feedCardVariant);
+
+    if (activeVariant === "linefield") {
+        return (
+            <QuantizedLineFieldCard
+                id={id}
+                title={title}
+                summary={summary}
+                hashtags={safeHashtags}
+                draft={draft}
+                listed={listed}
+                top={top}
+                createdAt={createdAt}
+                updatedAt={updatedAt}
+                preview={preview}
+                index={index}
+                layout={layout}
+            />
+        );
+    }
+
     const styles = FEED_CARD_STYLES[activeVariant];
     const heading = (
         <h2 className={styles.title}>{title}</h2>

@@ -83,8 +83,8 @@ export function SearchPage({ keyword }: { keyword: string }) {
                         <Waiting for={status === 'idle'}>
                             {feedData.length > 0 ? (
                                 <div className={feedListClassValue}>
-                                    {feedData.map(({ id, ...feed }: any) => (
-                                        <FeedCard key={id} id={id} {...feed} />
+                                    {feedData.map(({ id, ...feed }: any, index: number) => (
+                                        <FeedCard key={id} id={id} index={index} layout={siteConfig.feedLayout} {...feed} />
                                     ))}
                                 </div>
                             ) : (

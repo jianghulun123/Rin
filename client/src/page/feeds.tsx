@@ -113,8 +113,8 @@ export function FeedsPage() {
                         <Waiting for={status === 'idle'}>
                             {currentFeedData.length > 0 ? (
                                 <div className={feedListClassValue}>
-                                    {currentFeedData.map(({ id, ...feed }: any) => (
-                                        <FeedCard key={id} id={id} {...feed} />
+                                    {currentFeedData.map(({ id, ...feed }: any, index: number) => (
+                                        <FeedCard key={id} id={id} index={index} layout={siteConfig.feedLayout} {...feed} />
                                     ))}
                                 </div>
                             ) : (

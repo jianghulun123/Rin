@@ -175,7 +175,8 @@
   },
   "feed_card": {
     "published$time": "{{time}} に公開",
-    "updated$time": "{{time}} に更新"
+    "updated$time": "{{time}} に更新",
+    "read": "記事を読む"
   },
   "footer": {
     "rss": "RSS 購読リンク"
@@ -478,11 +479,13 @@
       "desc": "記事一覧、検索結果、タグ一覧で使うカード表現を選びます",
       "options": {
         "default": "標準",
-        "editorial": "エディトリアル"
+        "editorial": "エディトリアル",
+        "linefield": "量子化ラインフィールド"
       },
       "preview": {
         "default": "現在のコンパクトなカード。装飾は少なく、シンプルな見た目です。",
-        "editorial": "淡いテーマカラー、強めの階層感、誌面のような額装感を持つ表現です。"
+        "editorial": "淡いテーマカラー、強めの階層感、誌面のような額装感を持つ表現です。",
+        "linefield": "記事から抽出した四段階の線幅による機械的な線場。セリフ見出しと等幅の座標表記を組み合わせます。"
       }
     },
     "feed_layout": {
