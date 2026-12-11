@@ -4,6 +4,12 @@ export function listenSystemMode() {
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   function darkModeHandler() {
+    // The terminal theme is dark-only, so system changes must not flip it back.
+    if (document.documentElement.getAttribute("data-site-theme") === "terminal") {
+      document.documentElement.setAttribute("data-color-mode", "dark");
+      return;
+    }
+
     const mode = localStorage.getItem("theme");
     if (mode === null || mode === "system") {
       if (mediaQuery.matches) {

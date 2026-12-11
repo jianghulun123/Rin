@@ -3,6 +3,7 @@ import { ConfigWrapper } from "@rin/config";
 import type { Profile } from "../state/profile";
 import { defaultClientConfig } from "../state/config";
 import { applyThemeColor } from "../utils/theme-color";
+import { applySiteTheme } from "../utils/site-theme";
 import { readBootstrappedClientConfig } from "./bootstrap-config";
 import { client } from "./runtime";
 
@@ -27,6 +28,7 @@ export function useAppBootstrap() {
       sessionStorage.setItem("config", JSON.stringify(nextConfig));
       setConfig(new ConfigWrapper(nextConfig, defaultClientConfig));
       applyThemeColor(typeof nextConfig["theme.color"] === "string" ? nextConfig["theme.color"] : undefined);
+      applySiteTheme(typeof nextConfig["theme.style"] === "string" ? nextConfig["theme.style"] : undefined);
     };
 
     client.user.profile().then(({ data, error }) => {
@@ -51,6 +53,7 @@ export function useAppBootstrap() {
       const configObject = JSON.parse(cachedConfig) as Record<string, unknown>;
       setConfig(new ConfigWrapper(configObject, defaultClientConfig));
       applyThemeColor(typeof configObject["theme.color"] === "string" ? configObject["theme.color"] : undefined);
+      applySiteTheme(typeof configObject["theme.style"] === "string" ? configObject["theme.style"] : undefined);
     }
 
     initializedRef.current = true;

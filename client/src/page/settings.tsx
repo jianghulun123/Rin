@@ -16,8 +16,10 @@ import {
 import { FEED_CARD_VARIANTS, normalizeFeedCardVariant } from "../components/feed-card-options";
 import { FeedCardPreview } from "../components/feed-card-preview";
 import { FEED_LAYOUT_OPTIONS, normalizeFeedLayout } from "../components/feed-layout-options";
+import { SITE_THEMES, normalizeSiteTheme, type SiteTheme } from "../components/site-theme-options";
 import { useSiteConfig } from "../hooks/useSiteConfig";
 import { applyThemeColor, normalizeThemeColor } from "../utils/theme-color";
+import { applySiteTheme } from "../utils/site-theme";
 import { AISummarySettings } from "./settings-ai";
 import { TranslationSettings } from "./settings-translation";
 import { ItemButton, ItemImageInput, ItemInput, ItemSwitch, ItemTitle, ItemWithUpload } from "./settings-items";
@@ -71,6 +73,12 @@ export function Settings() {
     return typeof nextDraft.clientConfig["theme.color"] === "string" ? nextDraft.clientConfig["theme.color"] : undefined;
   }
 
+  function getDraftSiteTheme(nextDraft: SettingsDraft) {
+    return normalizeSiteTheme(
+      typeof nextDraft.clientConfig["theme.style"] === "string" ? nextDraft.clientConfig["theme.style"] : undefined
+    );
+  }
+
   useEffect(() => {
     if (ref.current) return;
     loadSettingsConfigState()
@@ -81,6 +89,7 @@ export function Settings() {
         setHasStoredAiApiKey(state.hasStoredAiApiKey);
         mergeSessionConfig(state.draft.clientConfig);
         applyThemeColor(getDraftThemeColor(state.draft));
+        applySiteTheme(getDraftSiteTheme(state.draft));
       })
       .catch((err: any) => {
         showAlert(t("settings.get_config_failed$message", { message: err.message }));
@@ -92,6 +101,7 @@ export function Settings() {
 
     return () => {
       applyThemeColor(getDraftThemeColor(initialDraftRef.current));
+      applySiteTheme(getDraftSiteTheme(initialDraftRef.current));
     };
   }, [showAlert, t]);
 
@@ -100,6 +110,7 @@ export function Settings() {
   const translationValue = useMemo(() => buildTranslationConfigDraftValue(draft), [draft]);
   const hasUnsavedChanges = !areSettingsDraftsEqual(draft, initialDraft);
   const themeColorValue = normalizeThemeColor(String(clientConfig.get("theme.color") ?? "#fc466b"));
+  const siteThemeValue = normalizeSiteTheme(String(clientConfig.get("theme.style") ?? "default"));
   const feedLayoutValue = normalizeFeedLayout(String(clientConfig.get("feed.layout") ?? "list"));
   const feedCardVariantValue = normalizeFeedCardVariant(String(clientConfig.get("feed.card_variant") ?? "default"));
   const previewSiteName = String(clientConfig.get("site.name") ?? clientConfig.default("site.name") ?? "Rin");
@@ -112,6 +123,7 @@ export function Settings() {
   function handleReset() {
     setDraft(initialDraft);
     applyThemeColor(getDraftThemeColor(initialDraft));
+    applySiteTheme(getDraftSiteTheme(initialDraft));
   }
 
   async function handleSave() {
@@ -123,6 +135,7 @@ export function Settings() {
       initialDraftRef.current = state.draft;
       setHasStoredAiApiKey(state.hasStoredAiApiKey || aiValue.apiKey.trim().length > 0);
       mergeSessionConfig(state.draft.clientConfig);
+      applySiteTheme(getDraftSiteTheme(state.draft));
       window.dispatchEvent(new Event("storage"));
       showAlert(t("settings.ai_summary.save_success"));
     } catch (err) {
@@ -236,21 +249,23 @@ export function Settings() {
               <SettingsCardRow
                 header={
                   <SettingsCardHeader
-                    title={t("settings.header_layout.title")}
-                    description={t("settings.header_layout.desc")}
+                    title={t("settings.site_theme.title")}
+                    description={t("settings.site_theme.desc")}
                   />
                 }
                 action={
                   <SearchableSelect
-                    value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic"))}
+                    value={siteThemeValue}
                     onChange={(value) => {
-                      setConfigValue("client", "header.layout", value);
+                      const nextTheme = normalizeSiteTheme(value);
+                      setConfigValue("client", "theme.style", nextTheme);
+                      applySiteTheme(nextTheme);
                     }}
-                    options={HEADER_LAYOUT_OPTIONS.map((value) => ({
+                    options={SITE_THEMES.map((value) => ({
                       value,
-                      label: t(`settings.header_layout.options.${value}`),
+                      label: t(`settings.site_theme.options.${value}`),
                     }))}
-                    placeholder={t("settings.header_layout.title")}
+                    placeholder={t("settings.site_theme.title")}
                     emptyLabel={t("no_more")}
                     searchable={false}
                   />
@@ -258,25 +273,67 @@ export function Settings() {
               />
               <SettingsCardBody>
                 <div className="grid gap-3 md:grid-cols-2">
-                  {HEADER_LAYOUT_OPTIONS.map((value) => (
-                    <HeaderLayoutPreview
+                  {SITE_THEMES.map((value) => (
+                    <SiteThemePreview
                       key={value}
-                      data={{
-                        avatar: previewSiteAvatar,
-                        name: previewSiteName,
-                        themeColor: themeColorValue,
-                      }}
-                      layout={value}
-                      selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic")) === value}
-                      title={t(`settings.header_layout.options.${value}`)}
-                      description={t(`settings.header_layout.preview.${value}`)}
+                      theme={value}
+                      selected={siteThemeValue === value}
+                      title={t(`settings.site_theme.options.${value}`)}
+                      description={t(`settings.site_theme.preview.${value}`)}
                       onClick={() => {
-                        setConfigValue("client", "header.layout", value);
+                        setConfigValue("client", "theme.style", value);
+                        applySiteTheme(value);
                       }}
                     />
                   ))}
                 </div>
               </SettingsCardBody>
+              <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
+                <SettingsCardRow
+                  header={
+                    <SettingsCardHeader
+                      title={t("settings.header_layout.title")}
+                      description={t("settings.header_layout.desc")}
+                    />
+                  }
+                  action={
+                    <SearchableSelect
+                      value={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic"))}
+                      onChange={(value) => {
+                        setConfigValue("client", "header.layout", value);
+                      }}
+                      options={HEADER_LAYOUT_OPTIONS.map((value) => ({
+                        value,
+                        label: t(`settings.header_layout.options.${value}`),
+                      }))}
+                      placeholder={t("settings.header_layout.title")}
+                      emptyLabel={t("no_more")}
+                      searchable={false}
+                    />
+                  }
+                />
+                <SettingsCardBody>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {HEADER_LAYOUT_OPTIONS.map((value) => (
+                      <HeaderLayoutPreview
+                        key={value}
+                        data={{
+                          avatar: previewSiteAvatar,
+                          name: previewSiteName,
+                          themeColor: themeColorValue,
+                        }}
+                        layout={value}
+                        selected={normalizeHeaderLayout(String(clientConfig.get("header.layout") ?? "classic")) === value}
+                        title={t(`settings.header_layout.options.${value}`)}
+                        description={t(`settings.header_layout.preview.${value}`)}
+                        onClick={() => {
+                          setConfigValue("client", "header.layout", value);
+                        }}
+                      />
+                    ))}
+                  </div>
+                </SettingsCardBody>
+              </div>
               <div className="mt-4 border-t border-black/5 pt-4 dark:border-white/10">
                 <SettingsCardRow
                   header={
@@ -723,5 +780,74 @@ export function Settings() {
       </Modal>
       <AlertUI />
     </div>
+  );
+}
+
+function SiteThemePreview({
+  theme,
+  selected,
+  title,
+  description,
+  onClick,
+}: {
+  theme: SiteTheme;
+  selected: boolean;
+  title: string;
+  description: string;
+  onClick: () => void;
+}) {
+  const terminal = theme === "terminal";
+  const previewStyle = terminal
+    ? { backgroundColor: "#0a0e12", borderColor: "#1f2937", color: "#4af626" }
+    : { backgroundColor: "#f5f5f5", borderColor: "#e5e5e5", color: "#202220" };
+  const mutedStyle = { color: terminal ? "#6272a4" : "#737373" };
+
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={`w-full rounded-2xl border p-3 text-left transition-all ${
+        selected
+          ? "border-theme bg-theme/5 shadow-sm shadow-theme/10"
+          : "border-black/10 hover:border-black/20 dark:border-white/10 dark:hover:border-white/20"
+      }`}
+    >
+      <div
+        className="site-theme-preview-window overflow-hidden rounded-xl border font-mono text-[11px]"
+        data-preview-theme={theme}
+        style={previewStyle}
+      >
+        <div className="flex items-center justify-between border-b px-3 py-2" style={{ borderColor: previewStyle.borderColor }}>
+          <span className="truncate">{terminal ? "rin@main:~/blog" : "Rin"}</span>
+          <span style={mutedStyle}>{terminal ? "bash" : "site"}</span>
+        </div>
+        <div className="space-y-1.5 px-3 py-3 leading-relaxed">
+          {terminal ? (
+            <>
+              <div><span style={mutedStyle}>$</span> whoami<span className="terminal-preview-cursor">_</span></div>
+              <div style={mutedStyle}>&gt; reader</div>
+              <div><span style={mutedStyle}>#</span> theme loaded</div>
+            </>
+          ) : (
+            <>
+              <div className="text-sm font-semibold">A lightweight blog</div>
+              <div style={mutedStyle}>Read, write, and publish.</div>
+              <div className="flex gap-2 pt-1">
+                <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: "#e5e5e5" }}>post</span>
+                <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: "#e5e5e5" }}>feed</span>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <div>
+          <div className="text-sm font-medium t-primary">{title}</div>
+          <div className="mt-1 text-xs t-secondary">{description}</div>
+        </div>
+        {selected ? <i className="ri-check-line mt-0.5 text-theme" /> : null}
+      </div>
+    </button>
   );
 }

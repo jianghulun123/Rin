@@ -484,6 +484,18 @@
         "reveal": "Show on scroll up"
       }
     },
+    "site_theme": {
+      "title": "Site theme",
+      "desc": "Choose the visual language for the whole site. A theme changes navigation, pages, forms, and article content, not only feed cards",
+      "options": {
+        "default": "Default",
+        "terminal": "Terminal"
+      },
+      "preview": {
+        "default": "The regular Rin interface with the current header, cards, and theme color.",
+        "terminal": "A dark shell session: monospace type, phosphor green, command prompts, panels, and a fixed tmux-style status bar."
+      }
+    },
     "feed_card": {
       "title": "Feed card style",
       "desc": "Choose the visual treatment used by article cards across feed, search, and tag lists",

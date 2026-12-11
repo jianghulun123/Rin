@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { ClientConfigContext } from "../state/config";
 import { normalizeFeedCardVariant } from "../components/feed-card-options";
 import { normalizeFeedLayout } from "../components/feed-layout-options";
+import { normalizeSiteTheme } from "../components/site-theme-options";
 
 // Site configuration keys
 export const SITE_CONFIG_KEYS = {
@@ -14,6 +15,7 @@ export const SITE_CONFIG_KEYS = {
     feedCardVariant: "feed.card_variant",
     headerLayout: "header.layout",
     themeColor: "theme.color",
+    siteTheme: "theme.style",
 } as const;
 
 // Hook to get site configuration
@@ -37,6 +39,7 @@ export function useSiteConfig() {
         feedCardVariant: normalizeFeedCardVariant(config.get<string>(SITE_CONFIG_KEYS.feedCardVariant) || "default"),
         headerLayout: config.get<string>(SITE_CONFIG_KEYS.headerLayout) || "classic",
         themeColor: config.get<string>(SITE_CONFIG_KEYS.themeColor) || "#fc466b",
+        siteTheme: normalizeSiteTheme(config.get<string>(SITE_CONFIG_KEYS.siteTheme) || "default"),
     };
 }
 

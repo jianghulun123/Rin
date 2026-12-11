@@ -60,7 +60,9 @@ export function Header({ children }: { children?: React.ReactNode }) {
   }, [headerBehavior, headerLayout]);
 
   const useTopHeader = layoutDefinition.kind === "top";
-  const headerPaddingClassName = headerLayout === "compact" ? "mx-0 mt-0" : "mx-4 mt-4";
+  const headerPaddingClassName = headerLayout === "compact"
+    ? "mx-0 mt-0 site-header-padding"
+    : "mx-4 mt-4 site-header-padding";
   const containerClassName =
     !useTopHeader || headerBehavior === "static"
       ? "relative z-40"
@@ -74,7 +76,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
       {headerLayout === "compact" ? (
         <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-theme/15 to-white/0 dark:from-theme/20 dark:to-transparent" />
       ) : null}
-      <div ref={headerRef} className={containerClassName}>
+      <div ref={headerRef} className={`site-header-shell ${containerClassName}`}>
         <div className="w-full">
           {headerLayout === "compact" ? (
             <div className="w-full">

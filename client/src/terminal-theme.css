@@ -1,0 +1,800 @@
+/*
+ * Terminal site theme.
+ *
+ * Everything here is scoped to <html data-site-theme="terminal"> so the
+ * default Rin interface is untouched. The theme is intentionally flat:
+ * one dark canvas, one phosphor green, three signal colors, 2px corners,
+ * no shadows, no gradients, and a single monospace type family.
+ */
+
+html[data-site-theme="terminal"] {
+  color-scheme: dark;
+
+  --terminal-canvas: #0a0e12;
+  --terminal-panel: #0f141a;
+  --terminal-panel-raised: #131a22;
+  --terminal-border: #1f2937;
+  --terminal-green: #4af626;
+  --terminal-cyan: #8be9fd;
+  --terminal-magenta: #ff79c6;
+  --terminal-amber: #ffb86c;
+  --terminal-comment: #6272a4;
+
+  /* Force the shared Rin palette into the terminal palette. The !important
+     declarations beat the inline accent color written by applyThemeColor(). */
+  --theme-rgb: 74 246 38 !important;
+  --theme-hover-rgb: 110 255 82 !important;
+  --theme-active-rgb: 60 214 30 !important;
+  --rin-canvas-rgb: 10 14 18 !important;
+  --rin-surface-rgb: 15 20 26 !important;
+  --rin-surface-muted-rgb: 18 25 33 !important;
+  --rin-surface-hover-rgb: 22 32 43 !important;
+  --rin-surface-active-rgb: 31 41 55 !important;
+  --rin-text-rgb: 74 246 38 !important;
+  --rin-text-muted-rgb: 98 114 164 !important;
+  --rin-border-rgb: 31 41 55 !important;
+  --rin-overlay-color: rgb(10 14 18 / 0.9) !important;
+  --rin-radius-control: 2px !important;
+  --rin-radius-surface: 2px !important;
+  --rin-shadow-overlay: none !important;
+}
+
+html[data-site-theme="terminal"] body {
+  min-height: 100vh;
+  padding-bottom: 24px;
+  background: var(--terminal-canvas);
+  color: var(--terminal-green);
+  font-family: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-rendering: geometricPrecision;
+}
+
+html[data-site-theme="terminal"] #root {
+  background: var(--terminal-canvas);
+}
+
+html[data-site-theme="terminal"] ::selection {
+  background: var(--terminal-green);
+  color: var(--terminal-canvas);
+}
+
+html[data-site-theme="terminal"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--terminal-border) var(--terminal-canvas);
+}
+
+html[data-site-theme="terminal"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-site-theme="terminal"] ::-webkit-scrollbar-track {
+  background: var(--terminal-canvas);
+}
+
+html[data-site-theme="terminal"] ::-webkit-scrollbar-thumb {
+  background: var(--terminal-border);
+  border-radius: 0;
+}
+
+html[data-site-theme="terminal"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-comment);
+}
+
+/* Keep icon fonts intact. Everything textual inherits the mono stack. */
+html[data-site-theme="terminal"] button,
+html[data-site-theme="terminal"] input,
+html[data-site-theme="terminal"] textarea,
+html[data-site-theme="terminal"] select,
+html[data-site-theme="terminal"] p,
+html[data-site-theme="terminal"] a,
+html[data-site-theme="terminal"] span,
+html[data-site-theme="terminal"] label,
+html[data-site-theme="terminal"] li,
+html[data-site-theme="terminal"] td,
+html[data-site-theme="terminal"] th,
+html[data-site-theme="terminal"] h1,
+html[data-site-theme="terminal"] h2,
+html[data-site-theme="terminal"] h3,
+html[data-site-theme="terminal"] h4,
+html[data-site-theme="terminal"] h5,
+html[data-site-theme="terminal"] h6 {
+  font-family: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
+  letter-spacing: 0;
+}
+
+html[data-site-theme="terminal"] i,
+html[data-site-theme="terminal"] i::before,
+html[data-site-theme="terminal"] [class^="ri-"],
+html[data-site-theme="terminal"] [class*=" ri-"] {
+  font-family: remixicon !important;
+}
+
+/* ---------- Page frame: 1100px canvas, 16px gutters, compact rhythm ---------- */
+
+html[data-site-theme="terminal"] .wauto,
+html[data-site-theme="terminal"] .writeauto {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html[data-site-theme="terminal"] main {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html[data-site-theme="terminal"] .wauto > .bg-w {
+  margin: 0 0 16px !important;
+  padding: 16px !important;
+}
+
+html[data-site-theme="terminal"] .wtile {
+  column-gap: 16px;
+}
+
+html[data-site-theme="terminal"] .wtile > * {
+  margin-bottom: 16px;
+}
+
+/* ---------- Universal flat-surface rules ---------- */
+
+html[data-site-theme="terminal"] [class*="rounded"] {
+  border-radius: 2px !important;
+}
+
+html[data-site-theme="terminal"] [class*="shadow"] {
+  box-shadow: none !important;
+}
+
+html[data-site-theme="terminal"] [class*="bg-gradient"],
+html[data-site-theme="terminal"] .tuner-shell,
+html[data-site-theme="terminal"] .hazard-fade {
+  background-image: none !important;
+}
+
+html[data-site-theme="terminal"] [class*="backdrop"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-site-theme="terminal"] [class*="border-black"],
+html[data-site-theme="terminal"] [class*="border-white"],
+html[data-site-theme="terminal"] [class*="border-zinc"],
+html[data-site-theme="terminal"] [class*="border-neutral"],
+html[data-site-theme="terminal"] [class*="border-slate"] {
+  border-color: var(--terminal-border) !important;
+}
+
+html[data-site-theme="terminal"] .bg-w,
+html[data-site-theme="terminal"] .bg-background-light,
+html[data-site-theme="terminal"] .bg-background-dark {
+  background-color: var(--terminal-panel) !important;
+  border-color: var(--terminal-border);
+}
+
+html[data-site-theme="terminal"] .bg-w {
+  border: 1px solid var(--terminal-border);
+}
+
+html[data-site-theme="terminal"] .bg-button:hover,
+html[data-site-theme="terminal"] .bg-hover:hover {
+  background-color: var(--terminal-panel-raised) !important;
+}
+
+html[data-site-theme="terminal"] .bg-secondary,
+html[data-site-theme="terminal"] .bg-neutral-100,
+html[data-site-theme="terminal"] .dark\:bg-neutral-800 {
+  background-color: var(--terminal-panel-raised) !important;
+}
+
+html[data-site-theme="terminal"] .t-primary,
+html[data-site-theme="terminal"] .text-theme {
+  color: var(--terminal-green) !important;
+}
+
+html[data-site-theme="terminal"] .t-secondary,
+html[data-site-theme="terminal"] .text-neutral-500,
+html[data-site-theme="terminal"] .text-neutral-600,
+html[data-site-theme="terminal"] .text-gray-400,
+html[data-site-theme="terminal"] .text-gray-500,
+html[data-site-theme="terminal"] .text-zinc-500,
+html[data-site-theme="terminal"] .dark\:text-neutral-400,
+html[data-site-theme="terminal"] .dark\:text-neutral-500 {
+  color: var(--terminal-comment) !important;
+}
+
+html[data-site-theme="terminal"] .text-gray-700,
+html[data-site-theme="terminal"] .text-neutral-900,
+html[data-site-theme="terminal"] .dark\:text-white {
+  color: var(--terminal-green) !important;
+}
+
+html[data-site-theme="terminal"] a,
+html[data-site-theme="terminal"] a:link,
+html[data-site-theme="terminal"] a:visited {
+  color: var(--terminal-cyan);
+  text-decoration: none;
+}
+
+html[data-site-theme="terminal"] a:hover {
+  color: var(--terminal-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Navigation links must not fall back to the browser's visited-link paint. */
+html[data-site-theme="terminal"] .site-header-shell a,
+html[data-site-theme="terminal"] .site-header-shell a:visited,
+html[data-site-theme="terminal"] aside a:not([class~="bg-theme"]),
+html[data-site-theme="terminal"] aside a:not([class~="bg-theme"]):visited,
+html[data-site-theme="terminal"] aside a:not([class~="bg-theme"]) span {
+  color: var(--terminal-green) !important;
+}
+
+html[data-site-theme="terminal"] hr {
+  border-color: var(--terminal-border);
+}
+
+/* ---------- Headings and command prompts ---------- */
+
+html[data-site-theme="terminal"] h1,
+html[data-site-theme="terminal"] h2,
+html[data-site-theme="terminal"] h3 {
+  color: var(--terminal-green);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+html[data-site-theme="terminal"] h1 {
+  font-size: 28px;
+}
+
+html[data-site-theme="terminal"] h1::before {
+  content: "$ ";
+  color: var(--terminal-comment);
+  font-weight: 400;
+}
+
+html[data-site-theme="terminal"] h2 {
+  font-size: 20px;
+}
+
+html[data-site-theme="terminal"] h3 {
+  font-size: 16px;
+}
+
+/* Several list pages use a text-4xl wrapper instead of an <h1>. */
+html[data-site-theme="terminal"] .text-4xl {
+  font-size: 28px !important;
+  line-height: 1.25 !important;
+}
+
+html[data-site-theme="terminal"] .text-4xl > p:first-child::before {
+  content: "$ ";
+  color: var(--terminal-comment);
+  font-weight: 400;
+}
+
+/* ---------- Header: a command bar, never a floating pill ---------- */
+
+html[data-site-theme="terminal"] .site-header-shell {
+  font-size: 13px;
+}
+
+html[data-site-theme="terminal"] .site-header-padding {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 8px 16px 0;
+}
+
+html[data-site-theme="terminal"] .site-header-shell .bg-w {
+  background: var(--terminal-panel) !important;
+  border: 1px solid var(--terminal-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+html[data-site-theme="terminal"] .site-header-shell a {
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] .site-header-shell a:hover {
+  background: rgb(74 246 38 / 0.1);
+  color: var(--terminal-green);
+  text-decoration: none;
+}
+
+html[data-site-theme="terminal"] .site-header-shell a[aria-label="home"] > div > p:first-of-type::before {
+  content: "$ ";
+  color: var(--terminal-comment);
+  font-weight: 400;
+}
+
+html[data-site-theme="terminal"] .site-header-shell a[aria-label="home"] > div > p:first-of-type {
+  color: var(--terminal-green) !important;
+  font-weight: 700;
+}
+
+html[data-site-theme="terminal"] .site-header-shell a[aria-label="home"] > div > p:last-of-type {
+  color: var(--terminal-comment) !important;
+}
+
+html[data-site-theme="terminal"] .site-header-shell .text-\[15px\] {
+  font-size: 13px;
+}
+
+/* ---------- Footer: strip the hazard tape and theme switcher ---------- */
+
+html[data-site-theme="terminal"] .hazard-tape,
+html[data-site-theme="terminal"] .hazard-stripe,
+html[data-site-theme="terminal"] .hazard-fade,
+html[data-site-theme="terminal"] .rin-marquee,
+html[data-site-theme="terminal"] footer [class*="w-fit-content"] {
+  display: none !important;
+}
+
+html[data-site-theme="terminal"] footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--terminal-border);
+  color: var(--terminal-comment);
+  font-size: 12px;
+}
+
+html[data-site-theme="terminal"] footer p,
+html[data-site-theme="terminal"] footer a,
+html[data-site-theme="terminal"] footer span {
+  color: var(--terminal-comment);
+}
+
+html[data-site-theme="terminal"] footer a:hover {
+  color: var(--terminal-cyan);
+}
+
+html[data-site-theme="terminal"] .popup-content {
+  background: var(--terminal-panel) !important;
+  border: 1px solid var(--terminal-border);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Buttons ---------- */
+
+html[data-site-theme="terminal"] button,
+html[data-site-theme="terminal"] [role="button"] {
+  border-radius: 2px !important;
+  font-family: inherit;
+}
+
+html[data-site-theme="terminal"] button[class~="bg-theme"],
+html[data-site-theme="terminal"] a[class~="bg-theme"] {
+  background: var(--terminal-green) !important;
+  border: 1px solid var(--terminal-green);
+  color: var(--terminal-canvas) !important;
+  font-weight: 700;
+}
+
+html[data-site-theme="terminal"] button[class~="bg-theme"]:hover,
+html[data-site-theme="terminal"] a[class~="bg-theme"]:hover {
+  background: var(--terminal-cyan) !important;
+  border-color: var(--terminal-cyan);
+  color: var(--terminal-canvas) !important;
+}
+
+html[data-site-theme="terminal"] button.border,
+html[data-site-theme="terminal"] button.bg-button {
+  border: 1px solid var(--terminal-border);
+  background: var(--terminal-panel);
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] button:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Forms ---------- */
+
+html[data-site-theme="terminal"] input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-site-theme="terminal"] textarea,
+html[data-site-theme="terminal"] select {
+  background: var(--terminal-panel) !important;
+  border: 1px solid var(--terminal-border) !important;
+  border-radius: 2px !important;
+  color: var(--terminal-green) !important;
+  caret-color: var(--terminal-green);
+  box-shadow: none !important;
+  outline: none;
+}
+
+html[data-site-theme="terminal"] input::placeholder,
+html[data-site-theme="terminal"] textarea::placeholder {
+  color: var(--terminal-comment) !important;
+  opacity: 1;
+}
+
+html[data-site-theme="terminal"] input:focus,
+html[data-site-theme="terminal"] textarea:focus,
+html[data-site-theme="terminal"] select:focus {
+  border-color: var(--terminal-cyan) !important;
+  box-shadow: 0 0 0 1px var(--terminal-cyan) !important;
+}
+
+html[data-site-theme="terminal"] input[type="checkbox"],
+html[data-site-theme="terminal"] input[type="radio"],
+html[data-site-theme="terminal"] input[type="range"] {
+  accent-color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] input[type="color"] {
+  border: 1px solid var(--terminal-border) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+}
+
+html[data-site-theme="terminal"] label {
+  color: var(--terminal-comment);
+}
+
+html[data-site-theme="terminal"] .p-inputtext {
+  background: var(--terminal-panel) !important;
+  border: 1px solid var(--terminal-border);
+  color: var(--terminal-green);
+}
+
+/* ---------- Dialogs, popovers, settings cards ---------- */
+
+html[data-site-theme="terminal"] .ReactModal__Content,
+html[data-site-theme="terminal"] [role="dialog"] {
+  background: var(--terminal-panel) !important;
+  border: 1px solid var(--terminal-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] .ReactModal__Overlay {
+  background: rgb(10 14 18 / 0.88) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-site-theme="terminal"] .border-card {
+  background: var(--terminal-panel);
+  border: 1px solid var(--terminal-border);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+html[data-site-theme="terminal"] [class*="divide-"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--terminal-border);
+}
+
+/* The theme picker must not leave a white preview block on a dark site. */
+html[data-site-theme="terminal"] .site-theme-preview-window {
+  background: var(--terminal-panel) !important;
+  border-color: var(--terminal-border) !important;
+  color: var(--terminal-green) !important;
+}
+
+html[data-site-theme="terminal"] .site-theme-preview-window * {
+  background-color: transparent !important;
+}
+
+html[data-site-theme="terminal"] .site-theme-preview-window[data-preview-theme="default"] * {
+  color: inherit !important;
+}
+
+html[data-site-theme="terminal"] .site-theme-preview-window [style*="background-color"] {
+  border: 1px solid var(--terminal-border);
+}
+
+/* ---------- Feed cards ---------- */
+
+html[data-site-theme="terminal"] .wtile > *,
+html[data-site-theme="terminal"] .bg-w.bg-button {
+  border: 1px solid var(--terminal-border);
+  background: var(--terminal-panel);
+}
+
+html[data-site-theme="terminal"] .bg-w.bg-button:hover {
+  background: var(--terminal-panel-raised) !important;
+}
+
+html[data-site-theme="terminal"] .linefield-card {
+  border: 1px solid var(--terminal-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-site-theme="terminal"] .linefield-card:hover {
+  box-shadow: none !important;
+}
+
+html[data-site-theme="terminal"] .linefield-drift {
+  animation: none;
+}
+
+html[data-site-theme="terminal"] .linefield-card img {
+  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.4) contrast(1.1);
+}
+
+/* ---------- Markdown: command output with 16px indentation ---------- */
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) {
+  background: var(--terminal-panel) !important;
+  color: var(--terminal-green);
+  font-family: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > p,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > ul,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > ol,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > blockquote,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > pre,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > table,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) > .markdown-alert {
+  margin-left: 16px;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) p,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) li {
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h1,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h2,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h3,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h4,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h5,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h6 {
+  color: var(--terminal-green);
+  border-bottom-color: var(--terminal-border);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h1::before {
+  content: "$ cat ";
+  color: var(--terminal-comment);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h2::before {
+  content: "## ";
+  color: var(--terminal-comment);
+  font-weight: 400;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) h3::before {
+  content: "### ";
+  color: var(--terminal-comment);
+  font-weight: 400;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) blockquote {
+  border-left: 1px solid var(--terminal-cyan);
+  color: var(--terminal-comment);
+  padding-left: 16px;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) code {
+  background: var(--terminal-panel-raised) !important;
+  color: var(--terminal-cyan) !important;
+  border: 1px solid var(--terminal-border);
+  border-radius: 2px;
+  padding: 1px 4px;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre {
+  background: #090d11 !important;
+  border: 1px solid var(--terminal-border);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Syntax highlighters wrap <pre><code> in a rounded dark div; flatten it. */
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre div {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token {
+  color: var(--terminal-cyan) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.keyword,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.operator,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.punctuation {
+  color: var(--terminal-green) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.string,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.number {
+  color: var(--terminal-amber) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.function,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.class-name {
+  color: var(--terminal-magenta) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre .token.comment {
+  color: var(--terminal-comment) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) pre code {
+  background: transparent !important;
+  border: 0;
+  color: var(--terminal-cyan);
+  padding: 0;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) ul,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) ol {
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) li::marker {
+  color: var(--terminal-cyan);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) table {
+  border-collapse: collapse;
+  border: 1px solid var(--terminal-border);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) th,
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) td {
+  border: 1px solid var(--terminal-border) !important;
+  padding: 6px 10px;
+  color: var(--terminal-green);
+  background: transparent;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) th {
+  color: var(--terminal-comment);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) img {
+  border: 1px solid var(--terminal-border);
+  border-radius: 2px !important;
+  padding: 4px;
+  background: var(--terminal-panel);
+  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(2.4) contrast(1.1);
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) .markdown-alert {
+  background: var(--terminal-panel-raised) !important;
+  border: 1px solid var(--terminal-border) !important;
+  border-left: 2px solid var(--terminal-amber) !important;
+  border-radius: 2px !important;
+  color: var(--terminal-comment) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) .markdown-alert-title {
+  color: var(--terminal-amber) !important;
+}
+
+html[data-site-theme="terminal"] :is(.wmde-markdown, .toc-content) a {
+  color: var(--terminal-cyan);
+}
+
+/* ---------- Tables outside markdown ---------- */
+
+html[data-site-theme="terminal"] .table th {
+  background: var(--terminal-panel-raised) !important;
+  color: var(--terminal-comment) !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+html[data-site-theme="terminal"] .table td {
+  color: var(--terminal-green);
+  background: transparent;
+}
+
+html[data-site-theme="terminal"] .table th,
+html[data-site-theme="terminal"] .table td {
+  border-color: var(--terminal-border) !important;
+}
+
+/* ---------- Images outside markdown: CRT duotone ---------- */
+
+html[data-site-theme="terminal"] img {
+  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(1.9) contrast(1.12) brightness(0.62);
+}
+
+html[data-site-theme="terminal"] .site-header-shell img {
+  filter: grayscale(1) sepia(1) hue-rotate(58deg) saturate(1.9) contrast(1.12) brightness(0.62);
+  border-radius: 2px !important;
+}
+
+/* ---------- Terminal status bar ---------- */
+
+html[data-site-theme="terminal"] .terminal-status-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px;
+  background: #070a0d;
+  border-top: 1px solid var(--terminal-border);
+  color: var(--terminal-comment);
+  font-family: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+html[data-site-theme="terminal"] .terminal-status-session,
+html[data-site-theme="terminal"] .terminal-status-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+html[data-site-theme="terminal"] .terminal-status-session {
+  color: var(--terminal-green);
+}
+
+html[data-site-theme="terminal"] .terminal-status-meta {
+  color: var(--terminal-comment);
+}
+
+html[data-site-theme="terminal"] .terminal-status-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--terminal-green);
+  box-shadow: 0 0 6px rgb(74 246 38 / 0.45);
+  animation: terminal-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes terminal-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-site-theme="terminal"] .terminal-preview-cursor {
+  display: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 767px) {
+  html[data-site-theme="terminal"] .terminal-status-meta span:nth-child(2),
+  html[data-site-theme="terminal"] .terminal-status-meta span:nth-child(3) {
+    display: none;
+  }
+
+  html[data-site-theme="terminal"] .site-header-padding {
+    padding: 8px 8px 0;
+  }
+
+  html[data-site-theme="terminal"] .wauto > .bg-w {
+    padding: 12px !important;
+  }
+}

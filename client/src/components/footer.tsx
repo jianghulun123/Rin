@@ -66,6 +66,12 @@ function Footer() {
     }, [footerHtml])
 
     const setMode = (mode: ThemeMode) => {
+        // The terminal theme owns the color mode; keep it dark regardless of the toggle.
+        if (document.documentElement.getAttribute('data-site-theme') === 'terminal') {
+            document.documentElement.setAttribute('data-color-mode', 'dark');
+            return;
+        }
+
         setModeState(mode);
         localStorage.setItem('theme', mode);
 

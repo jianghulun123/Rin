@@ -4,6 +4,7 @@ import type { ConfigWrapper } from "@rin/config";
 import type { Profile } from "../state/profile";
 import { ClientConfigContext } from "../state/config";
 import { ProfileContext } from "../state/profile";
+import { TerminalStatusBar } from "../components/terminal-status-bar";
 
 export function AppProviders({
   children,
@@ -21,6 +22,7 @@ export function AppProviders({
           <link rel="icon" href="/favicon.ico" />
         </Helmet>
         {children}
+        <TerminalStatusBar />
       </ProfileContext.Provider>
     </ClientConfigContext.Provider>
   );
