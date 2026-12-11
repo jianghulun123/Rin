@@ -6,6 +6,7 @@ import { Helmet } from "react-helmet";
 import { siteName } from '../utils/constants';
 import { useTranslation } from "react-i18next";
 import { buildLoginPath, HIDDEN_LOGIN_REDIRECT } from "../utils/auth-redirect";
+import { isDarkSiteTheme } from "./site-theme-options";
 import { Padding } from "./padding";
 
 type ThemeMode = 'light' | 'dark' | 'system';
@@ -66,8 +67,8 @@ function Footer() {
     }, [footerHtml])
 
     const setMode = (mode: ThemeMode) => {
-        // The terminal theme owns the color mode; keep it dark regardless of the toggle.
-        if (document.documentElement.getAttribute('data-site-theme') === 'terminal') {
+        // Dark-only site themes own the color mode; keep them dark regardless of the toggle.
+        if (isDarkSiteTheme(document.documentElement.getAttribute('data-site-theme'))) {
             document.documentElement.setAttribute('data-color-mode', 'dark');
             return;
         }

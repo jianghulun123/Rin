@@ -489,11 +489,13 @@
       "desc": "Choose the visual language for the whole site. A theme changes navigation, pages, forms, and article content, not only feed cards",
       "options": {
         "default": "Default",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "dark-academia": "Dark academia"
       },
       "preview": {
         "default": "The regular Rin interface with the current header, cards, and theme color.",
-        "terminal": "A dark shell session: monospace type, phosphor green, command prompts, panels, and a fixed tmux-style status bar."
+        "terminal": "A dark shell session: monospace type, phosphor green, command prompts, panels, and a fixed tmux-style status bar.",
+        "dark-academia": "A candlelit library: leather brown, forest green, antique gold, cream paper, and serif type across the whole site."
       }
     },
     "feed_card": {

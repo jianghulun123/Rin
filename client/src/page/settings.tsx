@@ -797,10 +797,15 @@ function SiteThemePreview({
   onClick: () => void;
 }) {
   const terminal = theme === "terminal";
+  const academia = theme === "dark-academia";
   const previewStyle = terminal
     ? { backgroundColor: "#0a0e12", borderColor: "#1f2937", color: "#4af626" }
-    : { backgroundColor: "#f5f5f5", borderColor: "#e5e5e5", color: "#202220" };
-  const mutedStyle = { color: terminal ? "#6272a4" : "#737373" };
+    : academia
+      ? { backgroundColor: "#3d2b1f", borderColor: "#8b7355", color: "#f5f0e1" }
+      : { backgroundColor: "#f5f5f5", borderColor: "#e5e5e5", color: "#202220" };
+  const mutedStyle = {
+    color: terminal ? "#6272a4" : academia ? "#8b7355" : "#737373",
+  };
 
   return (
     <button
@@ -814,13 +819,15 @@ function SiteThemePreview({
       }`}
     >
       <div
-        className="site-theme-preview-window overflow-hidden rounded-xl border font-mono text-[11px]"
+        className={`site-theme-preview-window overflow-hidden rounded-xl border text-[11px] ${
+          academia ? "font-serif" : "font-mono"
+        }`}
         data-preview-theme={theme}
         style={previewStyle}
       >
         <div className="flex items-center justify-between border-b px-3 py-2" style={{ borderColor: previewStyle.borderColor }}>
-          <span className="truncate">{terminal ? "rin@main:~/blog" : "Rin"}</span>
-          <span style={mutedStyle}>{terminal ? "bash" : "site"}</span>
+          <span className="truncate">{terminal ? "rin@main:~/blog" : academia ? "Rin Library" : "Rin"}</span>
+          <span style={mutedStyle}>{terminal ? "bash" : academia ? "vol. I" : "site"}</span>
         </div>
         <div className="space-y-1.5 px-3 py-3 leading-relaxed">
           {terminal ? (
@@ -828,6 +835,17 @@ function SiteThemePreview({
               <div><span style={mutedStyle}>$</span> whoami<span className="terminal-preview-cursor">_</span></div>
               <div style={mutedStyle}>&gt; reader</div>
               <div><span style={mutedStyle}>#</span> theme loaded</div>
+            </>
+          ) : academia ? (
+            <>
+              <div
+                className="site-theme-preview-paper rounded-sm border p-2.5"
+                style={{ backgroundColor: "#f5f0e1", borderColor: "rgba(139,115,85,0.35)", color: "#3d2b1f" }}
+              >
+                <div className="text-sm font-semibold tracking-[0.02em]">The old library</div>
+                <div className="mt-1 text-[10px]" style={{ color: "#5c4033" }}>Dust, gilt, and quiet.</div>
+              </div>
+              <div style={mutedStyle}>❦ a candle after midnight</div>
             </>
           ) : (
             <>

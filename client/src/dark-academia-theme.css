@@ -1,0 +1,1024 @@
+/*
+ * Dark academia site theme.
+ *
+ * A candlelit library: deep leather brown for the room, forest cloth for
+ * secondary blocks, cream paper for cards, and antique gold for every edge.
+ * All text is serif, transitions are slow, and nothing should feel modern.
+ */
+
+html[data-site-theme="dark-academia"] {
+  color-scheme: dark;
+
+  --academia-brown: #3d2b1f;
+  --academia-forest: #2d4a3e;
+  --academia-gold: #8b7355;
+  --academia-gold-light: #c9a978;
+  --academia-cream: #f5f0e1;
+  --academia-umber: #5c4033;
+  --academia-moss: #647f53;
+
+  --theme-rgb: 139 115 85 !important;
+  --theme-hover-rgb: 92 64 51 !important;
+  --theme-active-rgb: 61 43 31 !important;
+  --rin-canvas-rgb: 61 43 31 !important;
+  --rin-surface-rgb: 245 240 225 !important;
+  --rin-surface-muted-rgb: 236 228 210 !important;
+  --rin-surface-hover-rgb: 231 220 199 !important;
+  --rin-surface-active-rgb: 220 206 183 !important;
+  --rin-text-rgb: 245 240 225 !important;
+  --rin-text-muted-rgb: 139 115 85 !important;
+  --rin-border-rgb: 139 115 85 !important;
+  --rin-overlay-color: rgb(26 17 12 / 0.82) !important;
+  --rin-radius-control: 2px !important;
+  --rin-radius-surface: 2px !important;
+  --rin-shadow-overlay: 0 24px 70px rgb(20 12 8 / 0.45) !important;
+}
+
+html[data-site-theme="dark-academia"] body {
+  min-height: 100vh;
+  background-color: var(--academia-brown);
+  background-image: radial-gradient(ellipse at 50% -20%, rgb(139 115 85 / 0.16), transparent 58%);
+  color: var(--academia-cream);
+  font-family: "EB Garamond", Garamond, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif !important;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+html[data-site-theme="dark-academia"] #root {
+  background: transparent;
+}
+
+html[data-site-theme="dark-academia"] ::selection {
+  background-color: var(--academia-gold);
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--academia-gold) var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-site-theme="dark-academia"] ::-webkit-scrollbar-track {
+  background-color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] ::-webkit-scrollbar-thumb {
+  background-color: var(--academia-gold);
+  border: 2px solid var(--academia-brown);
+  border-radius: 0;
+}
+
+/* Keep icon fonts; everything typographic is serif. */
+html[data-site-theme="dark-academia"] button,
+html[data-site-theme="dark-academia"] input,
+html[data-site-theme="dark-academia"] textarea,
+html[data-site-theme="dark-academia"] select,
+html[data-site-theme="dark-academia"] p,
+html[data-site-theme="dark-academia"] a,
+html[data-site-theme="dark-academia"] span,
+html[data-site-theme="dark-academia"] label,
+html[data-site-theme="dark-academia"] li,
+html[data-site-theme="dark-academia"] td,
+html[data-site-theme="dark-academia"] th,
+html[data-site-theme="dark-academia"] h1,
+html[data-site-theme="dark-academia"] h2,
+html[data-site-theme="dark-academia"] h3,
+html[data-site-theme="dark-academia"] h4,
+html[data-site-theme="dark-academia"] h5,
+html[data-site-theme="dark-academia"] h6 {
+  font-family: "EB Garamond", Garamond, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif !important;
+  letter-spacing: 0.01em;
+}
+
+html[data-site-theme="dark-academia"] i,
+html[data-site-theme="dark-academia"] i::before,
+html[data-site-theme="dark-academia"] [class^="ri-"],
+html[data-site-theme="dark-academia"] [class*=" ri-"] {
+  font-family: remixicon !important;
+}
+
+html[data-site-theme="dark-academia"] code,
+html[data-site-theme="dark-academia"] pre,
+html[data-site-theme="dark-academia"] kbd,
+html[data-site-theme="dark-academia"] samp {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important;
+  letter-spacing: 0;
+}
+
+/* ---------- Page frame: 1080px, 24px gutters, generous rhythm ---------- */
+
+html[data-site-theme="dark-academia"] .wauto,
+html[data-site-theme="dark-academia"] .writeauto {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html[data-site-theme="dark-academia"] main {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html[data-site-theme="dark-academia"] .site-header-padding {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 24px 24px 0;
+}
+
+html[data-site-theme="dark-academia"] .wtile {
+  column-gap: 24px;
+}
+
+html[data-site-theme="dark-academia"] .wtile > * {
+  margin-bottom: 24px;
+}
+
+/* ---------- Typography ---------- */
+
+html[data-site-theme="dark-academia"] h1,
+html[data-site-theme="dark-academia"] .text-4xl {
+  font-size: 44px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 600 !important;
+  color: var(--academia-cream);
+}
+
+html[data-site-theme="dark-academia"] h2 {
+  font-size: 32px !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 600 !important;
+  color: var(--academia-cream);
+}
+
+html[data-site-theme="dark-academia"] h3 {
+  font-size: 24px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 400 !important;
+  color: var(--academia-cream);
+}
+
+html[data-site-theme="dark-academia"] h4,
+html[data-site-theme="dark-academia"] h5,
+html[data-site-theme="dark-academia"] h6 {
+  color: var(--academia-cream);
+  letter-spacing: 0.02em;
+}
+
+html[data-site-theme="dark-academia"] .text-\[11px\],
+html[data-site-theme="dark-academia"] .uppercase,
+html[data-site-theme="dark-academia"] th,
+html[data-site-theme="dark-academia"] .tracking-widest {
+  letter-spacing: 0.15em !important;
+}
+
+html[data-site-theme="dark-academia"] a {
+  color: var(--academia-cream);
+  text-decoration-color: rgb(139 115 85 / 0.5);
+  text-underline-offset: 4px;
+  transition: color 700ms ease-in-out, text-decoration-color 700ms ease-in-out;
+}
+
+html[data-site-theme="dark-academia"] a:hover {
+  color: var(--academia-gold);
+  text-decoration: underline;
+}
+
+html[data-site-theme="dark-academia"] hr {
+  border: 0;
+  border-top: 1px solid rgb(139 115 85 / 0.4);
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
+/* ---------- Surfaces: paper cards on a leather room ---------- */
+
+html[data-site-theme="dark-academia"] [class*="rounded"]:not([class*="rounded-full"]) {
+  border-radius: 2px !important;
+}
+
+html[data-site-theme="dark-academia"] [class*="shadow"]:not(.bg-w) {
+  box-shadow: none !important;
+}
+
+html[data-site-theme="dark-academia"] [class*="backdrop"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-site-theme="dark-academia"] [class*="bg-gradient"] {
+  background-image: none !important;
+}
+
+html[data-site-theme="dark-academia"] [class*="border-black"],
+html[data-site-theme="dark-academia"] [class*="border-white"],
+html[data-site-theme="dark-academia"] [class*="border-zinc"],
+html[data-site-theme="dark-academia"] [class*="border-neutral"] {
+  border-color: rgb(139 115 85 / 0.25) !important;
+}
+
+html[data-site-theme="dark-academia"] .bg-w {
+  background-color: var(--academia-cream) !important;
+  color: var(--academia-brown);
+  border: 1px solid rgb(139 115 85 / 0.25);
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 35px rgb(139 115 85 / 0.05),
+    0 4px 14px rgb(61 43 31 / 0.05);
+  transition:
+    box-shadow 1000ms ease-in-out,
+    border-color 1000ms ease-in-out,
+    background-color 1000ms ease-in-out;
+}
+
+html[data-site-theme="dark-academia"] .bg-w:hover {
+  border-color: rgb(139 115 85 / 0.55);
+  box-shadow:
+    inset 0 0 60px rgb(139 115 85 / 0.14),
+    0 8px 24px rgb(61 43 31 / 0.1);
+  background-image: radial-gradient(circle at 100% 0%, rgb(255 226 164 / 0.2), transparent 55%);
+}
+
+html[data-site-theme="dark-academia"] .bg-secondary,
+html[data-site-theme="dark-academia"] .bg-neutral-100,
+html[data-site-theme="dark-academia"] .dark\:bg-neutral-800 {
+  background-color: #ebe2ce !important;
+}
+
+html[data-site-theme="dark-academia"] .bg-button:hover,
+html[data-site-theme="dark-academia"] .bg-hover:hover {
+  background-color: #ebe2ce !important;
+}
+
+/* Text colors on the deep brown page. */
+html[data-site-theme="dark-academia"] .t-primary {
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] .t-secondary,
+html[data-site-theme="dark-academia"] .text-neutral-500,
+html[data-site-theme="dark-academia"] .text-neutral-600,
+html[data-site-theme="dark-academia"] .text-gray-400,
+html[data-site-theme="dark-academia"] .text-gray-500,
+html[data-site-theme="dark-academia"] .text-zinc-500,
+html[data-site-theme="dark-academia"] .dark\:text-neutral-400,
+html[data-site-theme="dark-academia"] .dark\:text-neutral-500 {
+  color: var(--academia-gold-light) !important;
+}
+
+html[data-site-theme="dark-academia"] .text-gray-700,
+html[data-site-theme="dark-academia"] .text-neutral-900,
+html[data-site-theme="dark-academia"] .text-black,
+html[data-site-theme="dark-academia"] .dark\:text-white {
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] .text-theme {
+  color: var(--academia-gold) !important;
+}
+
+/* On a cream card the same helpers must switch to ink and umber. */
+html[data-site-theme="dark-academia"] .bg-w,
+html[data-site-theme="dark-academia"] .bg-w .t-primary,
+html[data-site-theme="dark-academia"] .bg-w .text-black,
+html[data-site-theme="dark-academia"] .bg-w .text-gray-700,
+html[data-site-theme="dark-academia"] .bg-w .text-neutral-900,
+html[data-site-theme="dark-academia"] .bg-w .dark\:text-white {
+  color: var(--academia-brown) !important;
+}
+
+html[data-site-theme="dark-academia"] .bg-w .t-secondary,
+html[data-site-theme="dark-academia"] .bg-w .text-neutral-500,
+html[data-site-theme="dark-academia"] .bg-w .text-neutral-600,
+html[data-site-theme="dark-academia"] .bg-w .text-gray-400,
+html[data-site-theme="dark-academia"] .bg-w .text-gray-500,
+html[data-site-theme="dark-academia"] .bg-w .text-zinc-500,
+html[data-site-theme="dark-academia"] .bg-w .dark\:text-neutral-400,
+html[data-site-theme="dark-academia"] .bg-w .dark\:text-neutral-500 {
+  color: var(--academia-umber) !important;
+}
+
+html[data-site-theme="dark-academia"] .bg-w .text-theme {
+  color: var(--academia-umber) !important;
+}
+
+html[data-site-theme="dark-academia"] .bg-w h1,
+html[data-site-theme="dark-academia"] .bg-w h2,
+html[data-site-theme="dark-academia"] .bg-w h3,
+html[data-site-theme="dark-academia"] .bg-w h4,
+html[data-site-theme="dark-academia"] .bg-w h5,
+html[data-site-theme="dark-academia"] .bg-w h6,
+html[data-site-theme="dark-academia"] .bg-w .text-4xl {
+  color: var(--academia-brown) !important;
+}
+
+/* Paper cards get the book-page proportions. */
+html[data-site-theme="dark-academia"] .bg-w.p-5,
+html[data-site-theme="dark-academia"] .bg-w.p-6 {
+  padding: 40px !important;
+}
+
+html[data-site-theme="dark-academia"] main .bg-w.p-4 {
+  padding: 32px !important;
+}
+
+html[data-site-theme="dark-academia"] article.bg-w {
+  padding: 40px !important;
+}
+
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button {
+  padding: 32px !important;
+}
+
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button:hover,
+html[data-site-theme="dark-academia"] article.bg-w:hover {
+  background-image: radial-gradient(circle at 100% 0%, rgb(255 226 164 / 0.2), transparent 55%);
+}
+
+html[data-site-theme="dark-academia"] .bg-w .divide-black\/5,
+html[data-site-theme="dark-academia"] .bg-w [class*="border-black"],
+html[data-site-theme="dark-academia"] .bg-w [class*="border-white"] {
+  border-color: rgb(139 115 85 / 0.28) !important;
+}
+
+/* A short gilt rule under section headings inside paper. */
+html[data-site-theme="dark-academia"] .bg-w h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-top: 14px;
+  background: rgb(139 115 85 / 0.45);
+}
+
+/* ---------- Header: leather and gilt, not a modern navbar ---------- */
+
+html[data-site-theme="dark-academia"] .site-header-shell {
+  font-size: 14px;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell .bg-w {
+  background-color: var(--academia-brown) !important;
+  background-image: none !important;
+  color: var(--academia-cream);
+  border: 1px solid rgb(139 115 85 / 0.45) !important;
+  box-shadow: 0 8px 24px rgb(20 12 8 / 0.35) !important;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell .bg-w:hover {
+  background-color: var(--academia-brown) !important;
+  background-image: none !important;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell a {
+  color: var(--academia-cream);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell a:hover {
+  color: var(--academia-gold);
+  background: rgb(45 74 62 / 0.72);
+  text-decoration: none;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell .t-primary,
+html[data-site-theme="dark-academia"] .site-header-shell .text-black,
+html[data-site-theme="dark-academia"] .site-header-shell .dark\:text-white {
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell .t-secondary,
+html[data-site-theme="dark-academia"] .site-header-shell .text-neutral-500,
+html[data-site-theme="dark-academia"] .site-header-shell .dark\:text-neutral-400 {
+  color: var(--academia-gold-light) !important;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell .text-theme {
+  color: var(--academia-cream) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--academia-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell a[aria-label="home"] > div > p:first-of-type::before {
+  content: "❦";
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--academia-gold);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell a[aria-label="home"] > div > p:first-of-type {
+  color: var(--academia-cream) !important;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell a[aria-label="home"] > div > p:last-of-type {
+  color: var(--academia-gold-light) !important;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell img {
+  border-radius: 50% !important;
+  border: 1px solid rgb(139 115 85 / 0.4);
+  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell input {
+  background: rgb(245 240 225 / 0.08) !important;
+  color: var(--academia-cream) !important;
+  border-color: rgb(139 115 85 / 0.45) !important;
+}
+
+/* ---------- Footer: a gilt rule closing the page ---------- */
+
+html[data-site-theme="dark-academia"] .hazard-tape,
+html[data-site-theme="dark-academia"] .hazard-stripe,
+html[data-site-theme="dark-academia"] .hazard-fade,
+html[data-site-theme="dark-academia"] .rin-marquee,
+html[data-site-theme="dark-academia"] footer [class*="w-fit-content"] {
+  display: none !important;
+}
+
+html[data-site-theme="dark-academia"] footer {
+  margin-top: 128px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(139 115 85 / 0.4);
+  color: var(--academia-gold-light);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+html[data-site-theme="dark-academia"] footer p,
+html[data-site-theme="dark-academia"] footer span,
+html[data-site-theme="dark-academia"] footer a {
+  color: var(--academia-gold-light);
+}
+
+html[data-site-theme="dark-academia"] footer a:hover {
+  color: var(--academia-cream);
+}
+
+/* ---------- Buttons: leather, gilt, slow ---------- */
+
+html[data-site-theme="dark-academia"] button,
+html[data-site-theme="dark-academia"] [role="button"] {
+  border-radius: 2px !important;
+  font-family: inherit;
+  transition-duration: 700ms !important;
+  transition-timing-function: ease-in-out !important;
+}
+
+html[data-site-theme="dark-academia"] button.bg-theme,
+html[data-site-theme="dark-academia"] a.bg-theme,
+html[data-site-theme="dark-academia"] button[class~="bg-theme"],
+html[data-site-theme="dark-academia"] a[class~="bg-theme"] {
+  background-color: var(--academia-brown) !important;
+  background-image: none !important;
+  border: 1px solid rgb(139 115 85 / 0.45);
+  color: rgb(245 240 225 / 0.85) !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgb(61 43 31 / 0.2);
+  transition: all 700ms ease-in-out;
+}
+
+html[data-site-theme="dark-academia"] button.bg-theme:hover,
+html[data-site-theme="dark-academia"] a.bg-theme:hover,
+html[data-site-theme="dark-academia"] button[class~="bg-theme"]:hover,
+html[data-site-theme="dark-academia"] a[class~="bg-theme"]:hover {
+  background-color: var(--academia-umber) !important;
+  border-color: rgb(139 115 85 / 0.8);
+  color: var(--academia-cream) !important;
+  box-shadow: 0 8px 18px rgb(61 43 31 / 0.28);
+}
+
+html[data-site-theme="dark-academia"] button.bg-theme:active,
+html[data-site-theme="dark-academia"] a.bg-theme:active,
+html[data-site-theme="dark-academia"] button[class~="bg-theme"]:active,
+html[data-site-theme="dark-academia"] a[class~="bg-theme"]:active {
+  background-color: #2b1d15 !important;
+}
+
+html[data-site-theme="dark-academia"] button.border,
+html[data-site-theme="dark-academia"] button.bg-button {
+  background: transparent;
+  border: 1px solid rgb(139 115 85 / 0.45);
+  color: var(--academia-brown);
+  letter-spacing: 0.08em;
+}
+
+html[data-site-theme="dark-academia"] .bg-w button.border:hover,
+html[data-site-theme="dark-academia"] .bg-w button.bg-button:hover {
+  background-color: var(--academia-forest);
+  color: var(--academia-cream);
+  border-color: var(--academia-gold);
+}
+
+html[data-site-theme="dark-academia"] button:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- Study inputs ---------- */
+
+html[data-site-theme="dark-academia"] input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-site-theme="dark-academia"] textarea,
+html[data-site-theme="dark-academia"] select {
+  background: rgb(245 240 225 / 0.9) !important;
+  border: 1px solid rgb(139 115 85 / 0.3) !important;
+  border-radius: 2px !important;
+  color: var(--academia-brown) !important;
+  caret-color: var(--academia-brown);
+  box-shadow: none !important;
+  outline: none;
+  font-size: 16px;
+  transition: border-color 700ms ease-in-out, box-shadow 700ms ease-in-out;
+}
+
+html[data-site-theme="dark-academia"] input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-site-theme="dark-academia"] textarea,
+html[data-site-theme="dark-academia"] select {
+  padding: 14px 18px;
+}
+
+html[data-site-theme="dark-academia"] input::placeholder,
+html[data-site-theme="dark-academia"] textarea::placeholder {
+  color: rgb(92 64 51 / 0.5) !important;
+  opacity: 1;
+}
+
+html[data-site-theme="dark-academia"] input:focus,
+html[data-site-theme="dark-academia"] textarea:focus,
+html[data-site-theme="dark-academia"] select:focus {
+  border-color: rgb(139 115 85 / 0.8) !important;
+  box-shadow: 0 0 0 2px rgb(139 115 85 / 0.15) !important;
+}
+
+html[data-site-theme="dark-academia"] input[type="checkbox"],
+html[data-site-theme="dark-academia"] input[type="radio"],
+html[data-site-theme="dark-academia"] input[type="range"] {
+  accent-color: var(--academia-gold);
+}
+
+html[data-site-theme="dark-academia"] input[type="color"] {
+  border: 1px solid rgb(139 115 85 / 0.4) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+}
+
+html[data-site-theme="dark-academia"] label {
+  color: var(--academia-umber);
+}
+
+html[data-site-theme="dark-academia"] .site-header-shell input::placeholder {
+  color: rgb(245 240 225 / 0.45) !important;
+}
+
+/* ---------- Dialogs, menus and settings cards ---------- */
+
+html[data-site-theme="dark-academia"] .ReactModal__Content,
+html[data-site-theme="dark-academia"] [role="dialog"] {
+  background-color: var(--academia-cream) !important;
+  color: var(--academia-brown);
+  border: 1px solid rgb(139 115 85 / 0.5) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 35px rgb(139 115 85 / 0.05),
+    0 24px 70px rgb(20 12 8 / 0.45) !important;
+}
+
+html[data-site-theme="dark-academia"] .ReactModal__Overlay {
+  background: rgb(26 17 12 / 0.82) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-site-theme="dark-academia"] .ReactModal__Content h1,
+html[data-site-theme="dark-academia"] .ReactModal__Content h2,
+html[data-site-theme="dark-academia"] .ReactModal__Content h3,
+html[data-site-theme="dark-academia"] [role="dialog"] h1,
+html[data-site-theme="dark-academia"] [role="dialog"] h2,
+html[data-site-theme="dark-academia"] [role="dialog"] h3 {
+  color: var(--academia-brown) !important;
+}
+
+html[data-site-theme="dark-academia"] .ReactModal__Content .t-primary,
+html[data-site-theme="dark-academia"] [role="dialog"] .t-primary {
+  color: var(--academia-brown) !important;
+}
+
+html[data-site-theme="dark-academia"] .ReactModal__Content .text-neutral-500,
+html[data-site-theme="dark-academia"] [role="dialog"] .text-neutral-500 {
+  color: var(--academia-umber) !important;
+}
+
+html[data-site-theme="dark-academia"] .popup-content {
+  background-color: var(--academia-cream) !important;
+  color: var(--academia-brown);
+  border: 1px solid rgb(139 115 85 / 0.45);
+  border-radius: 2px;
+  box-shadow: 0 18px 40px rgb(20 12 8 / 0.35);
+}
+
+/* Admin sidebar: forest cloth against the leather room. */
+html[data-site-theme="dark-academia"] .min-h-screen.bg-neutral-50,
+html[data-site-theme="dark-academia"] .dark\:bg-neutral-950 {
+  background-color: var(--academia-brown) !important;
+}
+
+html[data-site-theme="dark-academia"] aside .bg-w {
+  background-color: var(--academia-forest) !important;
+  color: var(--academia-cream);
+  border-color: rgb(139 115 85 / 0.45) !important;
+  padding: 24px !important;
+  box-shadow: 0 8px 24px rgb(20 12 8 / 0.28) !important;
+}
+
+html[data-site-theme="dark-academia"] aside .bg-w:hover {
+  background-color: var(--academia-forest) !important;
+  background-image: none !important;
+}
+
+html[data-site-theme="dark-academia"] aside .bg-w .t-primary,
+html[data-site-theme="dark-academia"] aside .bg-w p,
+html[data-site-theme="dark-academia"] aside .bg-w span,
+html[data-site-theme="dark-academia"] aside .bg-w a {
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] aside .bg-w .t-secondary,
+html[data-site-theme="dark-academia"] aside .bg-w .text-neutral-400,
+html[data-site-theme="dark-academia"] aside .bg-w .text-neutral-500,
+html[data-site-theme="dark-academia"] aside .bg-w .dark\:text-neutral-400 {
+  color: var(--academia-gold-light) !important;
+}
+
+html[data-site-theme="dark-academia"] aside a:hover {
+  background: rgb(61 43 31 / 0.75) !important;
+  color: var(--academia-gold) !important;
+}
+
+html[data-site-theme="dark-academia"] aside a.bg-theme {
+  background-color: var(--academia-brown) !important;
+  color: var(--academia-cream) !important;
+}
+
+/* ---------- Feed cards ---------- */
+
+html[data-site-theme="dark-academia"] .wtile > * {
+  border: 1px solid rgb(139 115 85 / 0.25);
+  background-color: var(--academia-cream);
+}
+
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button {
+  background-color: var(--academia-cream) !important;
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button h2,
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button h3,
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button p,
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button span,
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button a {
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button .text-neutral-500,
+html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button .text-gray-400 {
+  color: var(--academia-umber) !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card {
+  border: 1px solid rgb(139 115 85 / 0.35) !important;
+  box-shadow:
+    inset 0 0 35px rgb(139 115 85 / 0.05),
+    0 4px 14px rgb(61 43 31 / 0.05) !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card:hover {
+  box-shadow:
+    inset 0 0 60px rgb(139 115 85 / 0.14),
+    0 8px 24px rgb(61 43 31 / 0.1) !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card .linefield-drift {
+  animation-duration: 40s !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card .linefield-drift span {
+  opacity: 0.45 !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card h2,
+html[data-site-theme="dark-academia"] .linefield-card h3 {
+  color: var(--academia-brown) !important;
+  letter-spacing: 0.02em;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card .text-neutral-500,
+html[data-site-theme="dark-academia"] .linefield-card .text-gray-400 {
+  color: var(--academia-umber) !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card img {
+  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
+}
+
+/* ---------- Markdown: printed on paper ---------- */
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) {
+  background: transparent !important;
+  color: var(--academia-brown);
+  font-family: "EB Garamond", Garamond, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) p,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) li {
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h1,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h2,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h3,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h4,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h5,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h6 {
+  color: var(--academia-brown);
+  border-bottom-color: rgb(139 115 85 / 0.3);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h1 {
+  font-size: 44px !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h2 {
+  font-size: 32px !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h3 {
+  font-size: 24px !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) > p:first-of-type::first-letter {
+  float: left;
+  margin: 6px 10px 0 0;
+  color: var(--academia-gold);
+  font-family: "EB Garamond", Garamond, Georgia, "Songti SC", serif;
+  font-size: 3.2em;
+  line-height: 0.78;
+  font-weight: 600;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) a {
+  color: var(--academia-umber);
+  text-decoration: underline;
+  text-decoration-color: rgb(139 115 85 / 0.55);
+  text-underline-offset: 4px;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) a:hover {
+  color: var(--academia-brown);
+  text-decoration-color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) blockquote {
+  margin: 24px 0;
+  padding: 24px 28px;
+  border-left: 2px solid var(--academia-gold);
+  background-color: var(--academia-forest);
+  color: var(--academia-cream);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) blockquote p,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) blockquote li {
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) code {
+  background-color: var(--academia-brown) !important;
+  color: var(--academia-cream) !important;
+  border: 1px solid rgb(139 115 85 / 0.3);
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre {
+  background: #2b1d15 !important;
+  border: 1px solid rgb(139 115 85 / 0.35);
+  border-radius: 2px;
+  color: var(--academia-cream);
+  box-shadow: inset 0 0 35px rgb(139 115 85 / 0.05);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre div {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre code {
+  background: transparent !important;
+  border: 0;
+  color: #f7efdc !important;
+  padding: 0;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token {
+  color: #e8d8b8 !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.keyword,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.operator,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.punctuation {
+  color: var(--academia-gold) !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.string,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.number {
+  color: #c9a978 !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.function,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.class-name {
+  color: #a9c0a0 !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) pre .token.comment {
+  color: rgb(245 240 225 / 0.45) !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) ul,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) ol {
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) li::marker {
+  color: var(--academia-gold);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) table {
+  border-collapse: collapse;
+  border: 1px solid rgb(139 115 85 / 0.35);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) th,
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) td {
+  border: 1px solid rgb(139 115 85 / 0.3) !important;
+  padding: 10px 14px;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) th {
+  background-color: var(--academia-forest) !important;
+  color: var(--academia-cream) !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) td {
+  background: transparent !important;
+  color: var(--academia-brown);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) img {
+  border: 1px solid rgb(139 115 85 / 0.3);
+  border-radius: 2px !important;
+  padding: 8px;
+  background: #efe7d4;
+  box-shadow: 0 4px 14px rgb(61 43 31 / 0.08);
+  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) .markdown-alert {
+  background-color: var(--academia-forest) !important;
+  border: 1px solid rgb(139 115 85 / 0.35) !important;
+  border-left: 2px solid var(--academia-gold) !important;
+  border-radius: 2px !important;
+  color: var(--academia-cream) !important;
+}
+
+html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) .markdown-alert-title {
+  color: var(--academia-gold) !important;
+}
+
+/* ---------- Tables outside markdown ---------- */
+
+html[data-site-theme="dark-academia"] .table th {
+  background-color: var(--academia-forest) !important;
+  color: var(--academia-cream) !important;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+html[data-site-theme="dark-academia"] .table td {
+  color: var(--academia-brown);
+  border-color: rgb(139 115 85 / 0.3) !important;
+}
+
+/* ---------- Imagery: warm, low-saturation plate photography ---------- */
+
+html[data-site-theme="dark-academia"] img {
+  filter: sepia(0.65) saturate(0.55) brightness(0.85) contrast(1.08);
+}
+
+/* ---------- Slow, candle-like interaction ---------- */
+
+html[data-site-theme="dark-academia"] a,
+html[data-site-theme="dark-academia"] button,
+html[data-site-theme="dark-academia"] input,
+html[data-site-theme="dark-academia"] textarea,
+html[data-site-theme="dark-academia"] select {
+  transition-duration: 700ms !important;
+  transition-timing-function: ease-in-out !important;
+}
+
+html[data-site-theme="dark-academia"] .linefield-card,
+html[data-site-theme="dark-academia"] .wtile > *,
+html[data-site-theme="dark-academia"] article.bg-w {
+  transition-duration: 1000ms !important;
+  transition-timing-function: ease-in-out !important;
+}
+
+html[data-site-theme="dark-academia"] .ani-show {
+  animation-duration: 1000ms !important;
+  animation-timing-function: ease-in-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-theme="dark-academia"] *,
+  html[data-site-theme="dark-academia"] *::before,
+  html[data-site-theme="dark-academia"] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 767px) {
+  html[data-site-theme="dark-academia"] .site-header-padding {
+    padding: 16px 16px 0;
+  }
+
+  html[data-site-theme="dark-academia"] h1,
+  html[data-site-theme="dark-academia"] .text-4xl,
+  html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h1 {
+    font-size: 32px !important;
+  }
+
+  html[data-site-theme="dark-academia"] h2,
+  html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h2 {
+    font-size: 26px !important;
+  }
+
+  html[data-site-theme="dark-academia"] h3,
+  html[data-site-theme="dark-academia"] :is(.wmde-markdown, .toc-content) h3 {
+    font-size: 21px !important;
+  }
+
+  html[data-site-theme="dark-academia"] .bg-w.p-5,
+  html[data-site-theme="dark-academia"] .bg-w.p-6,
+  html[data-site-theme="dark-academia"] article.bg-w {
+    padding: 24px !important;
+  }
+
+  html[data-site-theme="dark-academia"] main .bg-w.p-4 {
+    padding: 24px !important;
+  }
+
+  html[data-site-theme="dark-academia"] .wtile > .bg-w.bg-button {
+    padding: 24px !important;
+  }
+
+  html[data-site-theme="dark-academia"] aside .bg-w {
+    padding: 16px !important;
+  }
+
+  html[data-site-theme="dark-academia"] footer {
+    margin-top: 64px;
+  }
+}

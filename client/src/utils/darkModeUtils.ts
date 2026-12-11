@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 
+import { isDarkSiteTheme } from "../components/site-theme-options";
+
 export function listenSystemMode() {
   const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
   function darkModeHandler() {
-    // The terminal theme is dark-only, so system changes must not flip it back.
-    if (document.documentElement.getAttribute("data-site-theme") === "terminal") {
+    // Dark-only site themes must not flip back to light with the system.
+    if (isDarkSiteTheme(document.documentElement.getAttribute("data-site-theme"))) {
       document.documentElement.setAttribute("data-color-mode", "dark");
       return;
     }

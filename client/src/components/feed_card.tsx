@@ -127,6 +127,13 @@ const TERMINAL_LINE_FIELD_THEME = {
     border: "#1f2937",
 } as const;
 
+const DARK_ACADEMIA_LINE_FIELD_THEME = {
+    background: "#f5f0e1",
+    foreground: "#3d2b1f",
+    muted: "#5c4033",
+    border: "rgba(139,115,85,0.38)",
+} as const;
+
 export function QuantizedLineFieldCard({
     id,
     title,
@@ -143,11 +150,19 @@ export function QuantizedLineFieldCard({
 }: FeedCardProps) {
     const { t } = useTranslation();
     const siteConfig = useSiteConfig();
-    const terminalTheme = siteConfig.siteTheme === "terminal"
-        || (typeof document !== "undefined" && document.documentElement.getAttribute("data-site-theme") === "terminal");
+    const activeSiteTheme = typeof document !== "undefined"
+        ? document.documentElement.getAttribute("data-site-theme")
+        : null;
+    const terminalTheme = siteConfig.siteTheme === "terminal" || activeSiteTheme === "terminal";
+    const academiaTheme = !terminalTheme
+        && (siteConfig.siteTheme === "dark-academia" || activeSiteTheme === "dark-academia");
     const safeHashtags = Array.isArray(hashtags) ? hashtags : [];
     const paletteIndex = (preview ? 0 : (index ?? lineFieldThemeIndex(`${id}:${title}`)) % 3) as 0 | 1 | 2;
-    const theme = terminalTheme ? TERMINAL_LINE_FIELD_THEME : LINE_FIELD_THEMES[paletteIndex];
+    const theme = terminalTheme
+        ? TERMINAL_LINE_FIELD_THEME
+        : academiaTheme
+            ? DARK_ACADEMIA_LINE_FIELD_THEME
+            : LINE_FIELD_THEMES[paletteIndex];
     const bars = buildLineField(`${id}:${title}`);
     const badges = [
         draft === 1 ? t("draft") : null,
@@ -176,7 +191,7 @@ export function QuantizedLineFieldCard({
                 </div>
                 <span
                     className="absolute inset-y-0 left-[64%] w-[2px]"
-                    style={{ backgroundColor: terminalTheme ? "#8be9fd" : "#267dff", opacity: 0.72 }}
+                    style={{ backgroundColor: terminalTheme ? "#8be9fd" : academiaTheme ? "#8b7355" : "#267dff", opacity: 0.72 }}
                 />
             </div>
         </div>
@@ -205,7 +220,9 @@ export function QuantizedLineFieldCard({
                     style={{
                         fontFamily: terminalTheme
                             ? "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace"
-                            : "Georgia, 'Songti SC', 'Times New Roman', serif",
+                            : academiaTheme
+                                ? "'EB Garamond', Garamond, Georgia, 'Songti SC', serif"
+                                : "Georgia, 'Songti SC', 'Times New Roman', serif",
                     }}
                 >
                     {title}
@@ -227,7 +244,11 @@ export function QuantizedLineFieldCard({
     return (
         <div
             className={`linefield-card group relative flex w-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(32,34,32,0.08)] motion-reduce:transition-none ${
-                terminalTheme ? "rounded-[2px] p-4" : "rounded-[17px] p-7"
+                terminalTheme
+                    ? "rounded-[2px] p-4"
+                    : academiaTheme
+                        ? "rounded-[2px] p-6 md:p-10"
+                        : "rounded-[17px] p-7"
             } ${
                 layout === "masonry" ? "aspect-[0.7] min-h-[460px]" : "min-h-[460px]"
             }`}

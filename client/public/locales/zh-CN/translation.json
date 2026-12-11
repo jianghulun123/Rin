@@ -489,11 +489,13 @@
       "desc": "选择整站的视觉语言；主题会改变导航、页面、表单和文章内容，而不仅是文章卡片",
       "options": {
         "default": "默认",
-        "terminal": "终端风"
+        "terminal": "终端风",
+        "dark-academia": "暗黑学院风"
       },
       "preview": {
         "default": "当前的 Rin 界面，保留现有头部、卡片和主题色。",
-        "terminal": "深色 shell 会话：等宽字体、磷光绿、命令提示符、面板和固定 tmux 状态栏。"
+        "terminal": "深色 shell 会话：等宽字体、磷光绿、命令提示符、面板和固定 tmux 状态栏。",
+        "dark-academia": "烛光下的图书馆：深棕皮革、墨绿书脊、暗金烫印、奶白纸面，全站衬线字体与缓慢过渡。"
       }
     },
     "feed_card": {
